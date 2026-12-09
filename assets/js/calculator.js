@@ -18,6 +18,8 @@
     const offsetRange = document.getElementById('calc-offset');
     const offsetDisplay = document.getElementById('calc-offset-val');
     const batterySelect = document.getElementById('calc-battery');
+    const creditSelect = document.getElementById('calc-credit');
+    const escalatorSelect = document.getElementById('calc-escalator');
     const resetBtn = document.getElementById('calc-reset');
 
     const outKw = document.getElementById('out-kw');
@@ -78,13 +80,15 @@
       const solarCost = systemKw * 1000 * costPerWatt;
       const batteryCost = batteryKwh > 0 ? (batteryKwh / 15.4) * 6850 : 0;
       const grossCost = Math.round(solarCost + batteryCost);
-      const netCost = Math.round(grossCost * 0.7);
+      const creditRate = creditSelect ? (parseFloat(creditSelect.value) || 0) : 0.30;
+      const escalatorRate = escalatorSelect ? (parseFloat(escalatorSelect.value) || 0.032) : 0.032;
+      const netCost = Math.round(grossCost * (1 - creditRate));
 
       const annualSavingsYear1 = Math.min(monthlyBill * 12, Math.round(annualGeneration * tariff));
       let cumulative25 = 0;
       for (let yr = 0; yr < 25; yr++) {
         const genFactor = Math.pow(0.996, yr);
-        const rateFactor = Math.pow(1.032, yr);
+        const rateFactor = Math.pow(1 + escalatorRate, yr);
         cumulative25 += annualSavingsYear1 * genFactor * rateFactor;
       }
       const savings25Yr = Math.round(cumulative25 - netCost);
@@ -130,22 +134,120 @@
 
     billRange.addEventListener('input', syncBillFromRange);
     billInput.addEventListener('input', syncRangeFromBill);
-    [propertyEl, tariffInput, sunHoursInput, shadeInput, offsetRange, batterySelect].forEach((el) => {
+    [propertyEl, tariffInput, sunHoursInput, shadeInput, offsetRange, batterySelect, creditSelect, escalatorSelect].filter(Boolean).forEach((el) => {
       el.addEventListener('input', calculate);
       el.addEventListener('change', calculate);
     });
 
+    const presetButtons = document.querySelectorAll('[data-calc-preset]');
+    const presetProfiles = {
+      villa: { property: 'residential', bill: 280, tariff: 0.21, sun: '5.0', shade: '0.92', offset: 95, battery: '15.4', credit: '0.30', escalator: '0.032' },
+      'ev-home': { property: 'residential', bill: 480, tariff: 0.26, sun: '5.0', shade: '0.92', offset: 100, battery: '30.8', credit: '0.30', escalator: '0.042' },
+      commercial: { property: 'commercial', bill: 1850, tariff: 0.19, sun: '5.0', shade: '1.0', offset: 90, battery: '30.8', credit: '0.40', escalator: '0.032' },
+      industrial: { property: 'industrial', bill: 4600, tariff: 0.16, sun: '6.1', shade: '1.0', offset: 85, battery: '46.2', credit: '0.40', escalator: '0.042' }
+    };
+
+    function applyPreset(key) {
+      const p = presetProfiles[key];
+      if (!p) return;
+      propertyEl.value = p.property;
+      billInput.value = p.bill;
+      billRange.value = Math.min(3000, p.bill);
+      tariffInput.value = p.tariff;
+      sunHoursInput.value = p.sun;
+      shadeInput.value = p.shade;
+      offsetRange.value = p.offset;
+      batterySelect.value = p.battery;
+      if (creditSelect) creditSelect.value = p.credit;
+      if (escalatorSelect) escalatorSelect.value = p.escalator;
+      presetButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-calc-preset') === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      calculate();
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-calc-preset')));
+    });
+
+    document.querySelectorAll('[data-apply-sun]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hours = btn.getAttribute('data-apply-sun');
+        if (hours) sunHoursInput.value = hours;
+        calculate();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.SunGridUI) window.SunGridUI.showToast(`Applied ${hours} peak sun hrs/day benchmark.`);
+      });
+    });
+
+    document.querySelectorAll('[data-ec-wealth]').forEach((stage) => {
+      const buttons = stage.querySelectorAll('[data-ec-curve]');
+      const solarPath = stage.querySelector('[data-ec-solar-path]');
+      const utilPath = stage.querySelector('[data-ec-util-path]');
+      const beDot = stage.querySelector('[data-ec-be-dot]');
+      const beVal = stage.querySelector('[data-ec-be-val]');
+      const netVal = stage.querySelector('[data-ec-net-val]');
+      const rateVal = stage.querySelector('[data-ec-rate-val]');
+
+      const curves = {
+        standard: {
+          solar: 'M52 178 C160 156, 300 110, 440 62 C520 36, 580 26, 616 20',
+          util: 'M52 170 C180 162, 340 138, 480 106 C540 92, 584 78, 616 68',
+          cx: '204',
+          cy: '144',
+          be: '~6.4 Years',
+          net: '$66,800',
+          rate: '+3.2% / yr'
+        },
+        'high-tariff': {
+          solar: 'M52 178 C150 144, 280 88, 420 42 C510 22, 576 16, 616 14',
+          util: 'M52 170 C170 156, 320 120, 460 78 C530 58, 580 44, 616 36',
+          cx: '164',
+          cy: '138',
+          be: '~4.8 Years',
+          net: '$98,400',
+          rate: '+5.1% / yr'
+        },
+        commercial: {
+          solar: 'M52 178 C140 130, 270 72, 410 34 C500 18, 572 14, 616 12',
+          util: 'M52 170 C165 150, 310 112, 455 68 C525 48, 578 36, 616 28',
+          cx: '142',
+          cy: '132',
+          be: '~3.6 Years',
+          net: '$412,000',
+          rate: 'MACRS + 30% ITC'
+        }
+      };
+
+      function selectCurve(key) {
+        const c = curves[key] || curves.standard;
+        buttons.forEach((b) => {
+          const active = b.getAttribute('data-ec-curve') === key;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (solarPath) solarPath.setAttribute('d', c.solar);
+        if (utilPath) utilPath.setAttribute('d', c.util);
+        if (beDot) {
+          beDot.setAttribute('cx', c.cx);
+          beDot.setAttribute('cy', c.cy);
+        }
+        if (beVal) beVal.textContent = c.be;
+        if (netVal) netVal.textContent = c.net;
+        if (rateVal) rateVal.textContent = c.rate;
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => selectCurve(b.getAttribute('data-ec-curve')));
+      });
+      selectCurve('standard');
+    });
+
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        propertyEl.value = 'residential';
-        billRange.value = 280;
-        billInput.value = 280;
-        tariffInput.value = 0.21;
-        sunHoursInput.value = 5.0;
-        shadeInput.value = 0.92;
-        offsetRange.value = 95;
-        batterySelect.value = 15.4;
-        calculate();
+        applyPreset('villa');
         if (window.SunGridUI) window.SunGridUI.showToast('Calculator reset to benchmark residential profile.');
       });
     }

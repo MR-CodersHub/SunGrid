@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solar Energy Calculator | SunGrid</title>
-  <meta name="description" content="Interactive SunGrid solar calculator to estimate monthly electricity usage, ideal solar system kW capacity, approximate installation cost, savings, and payback period.">
+  <meta name="description"
+    content="Interactive SunGrid solar calculator to estimate monthly electricity usage, ideal solar system kW capacity, approximate installation cost, savings, and payback period.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
   <script>
     (function () {
       var t = localStorage.getItem('sungrid_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -26,27 +30,40 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <header class="site-header">
+  <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="SunGrid Home">
         <span class="brand__mark" aria-hidden="true">
           <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
             <g class="brand__rays">
-              <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
-              <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
-              <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
-              <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
-              <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+              <path
+                d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z"
+                fill="#FFE08A" />
+              <path
+                d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z"
+                fill="#FAD06C" />
+              <path
+                d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z"
+                fill="#FAD06C" />
+              <path
+                d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z"
+                fill="#F2B84B" />
+              <path
+                d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z"
+                fill="#F2B84B" />
             </g>
-            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
-            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
-            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
-            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A" />
+            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55" />
+            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957"
+              stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65" />
+            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8"
+              stroke-opacity="0.9" />
           </svg>
         </span>
         <span class="brand__wordmark">
@@ -66,7 +83,9 @@
         <div class="nav-item">
           <a href="projects.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
             Projects
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
           </a>
           <div class="nav-dropdown">
             <a href="installation-process.html" class="nav-dropdown__link">
@@ -82,18 +101,33 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-control icon-circle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme" aria-pressed="false">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        <button type="button" class="icon-control icon-circle" data-theme-toggle aria-label="Toggle color theme"
+          title="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path
+              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+            </path>
+          </svg>
         </button>
 
-        <button type="button" class="icon-control icon-circle" data-dir-toggle aria-label="Toggle text direction" title="Toggle RTL / LTR" aria-pressed="false">
+        <button type="button" class="icon-control icon-circle" data-dir-toggle aria-label="Toggle text direction"
+          title="Toggle RTL / LTR" aria-pressed="false">
           <span data-dir-label>RTL</span>
         </button>
 
         <div class="nav-item">
-          <button type="button" class="icon-control icon-circle" aria-label="Profile menu" title="Profile" aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path></svg>
+          <button type="button" class="icon-control icon-circle" aria-label="Profile menu" title="Profile"
+            aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path>
+            </svg>
           </button>
           <div class="nav-dropdown nav-dropdown--end">
             <a href="login.html" class="nav-dropdown__link">
@@ -108,7 +142,11 @@
         <a href="request-quote.html" class="btn btn--primary btn--sm header-cta">Request Quote</a>
 
         <button type="button" class="mobile-menu-toggle" data-mobile-open aria-label="Open menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
@@ -121,18 +159,30 @@
         <span class="brand__mark" aria-hidden="true">
           <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
             <g class="brand__rays">
-              <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
-              <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
-              <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
-              <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
-              <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+              <path
+                d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z"
+                fill="#FFE08A" />
+              <path
+                d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z"
+                fill="#FAD06C" />
+              <path
+                d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z"
+                fill="#FAD06C" />
+              <path
+                d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z"
+                fill="#F2B84B" />
+              <path
+                d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z"
+                fill="#F2B84B" />
             </g>
-            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
-            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
-            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
-            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A" />
+            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55" />
+            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957"
+              stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65" />
+            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8"
+              stroke-opacity="0.9" />
           </svg>
         </span>
         <span class="brand__wordmark">
@@ -141,7 +191,10 @@
         </span>
       </a>
       <button type="button" class="icon-control icon-circle" data-mobile-close aria-label="Close menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
       </button>
     </div>
 
@@ -189,167 +242,540 @@
       <div class="container">
         <span class="eyebrow eyebrow--light">Interactive Sizing &amp; ROI Modeler</span>
         <h1>Solar Energy &amp; Savings Estimator.</h1>
-        <p>Adjust your monthly utility bill, roof orientation, sun exposure, and storage preference below to compute preliminary system capacity, cost, and payback estimates.</p>
+        <p>Adjust your monthly utility bill, roof orientation, sun exposure, and storage preference below to compute
+          preliminary system capacity, cost, and payback estimates.</p>
       </div>
     </section>
 
+    <!-- 1. INTERACTIVE SOLAR SIZING & ROI SIMULATOR -->
     <section class="section">
       <div class="container">
-        <div class="notice-banner" style="margin-block-end:2rem;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <div>
-            <strong>Preliminary Estimates Only:</strong> All capacity, cost, incentive, savings, and payback figures generated below are <em>engineering estimates</em> derived from user-supplied inputs and regional irradiance benchmarks. Final pricing and kW sizing require an on-site structural and electrical assessment.
+            <div class="ec-section-head" data-reveal>
+              <span class="eyebrow">Live ROI Modeler</span>
+              <h2 class="ec-section-title">Configure your site &amp; simulate 25-year solar returns.</h2>
+              <p class="ec-section-sub">Dial in your monthly utility bill, local rate, roof exposure, and LFP storage
+                bank—or pick a calibrated property preset below to test instantly.</p>
+            </div>
+
+            <div class="ec-top-bar" data-reveal>
+              <div class="ec-preset-group" role="group" aria-label="Quick benchmark presets">
+                <button type="button" class="ec-preset-btn is-active" data-calc-preset="villa"
+                  aria-pressed="true">Residential Villa ($280)</button>
+                <button type="button" class="ec-preset-btn" data-calc-preset="ev-home" aria-pressed="false">EV + Heat
+                  Pump ($480)</button>
+                <button type="button" class="ec-preset-btn" data-calc-preset="commercial"
+                  aria-pressed="false">Commercial Plaza ($1,850)</button>
+                <button type="button" class="ec-preset-btn" data-calc-preset="industrial"
+                  aria-pressed="false">Industrial Fleet ($4,600)</button>
+              </div>
+              <span class="ec-notice-chip">Engineering Estimate Engine</span>
+            </div>
+
+            <div class="calculator-layout ec-calc-layout">
+              <!-- LEFT: EDITABLE INPUTS -->
+                <form class="calc-panel ec-calc-panel" id="solar-calculator-form" data-reveal="left">
+                  <div>
+                    <div
+                      style="display:flex;justify-content:space-between;align-items:center;margin-block-end:1.5rem;gap:1rem;">
+                      <h3 style="font-size:1.45rem;">Configure Site Parameters</h3>
+                      <button type="button" class="btn btn--outline btn--sm" id="calc-reset">Reset</button>
+                    </div>
+
+                    <div class="form-grid">
+                    <div class="form-field form-field--full">
+                      <label for="calc-property" class="form-label">Property &amp; Sector Category</label>
+                      <select id="calc-property" class="form-select">
+                        <option value="residential">Residential Home / Villa</option>
+                        <option value="commercial">Commercial Office / Retail / Carport</option>
+                        <option value="industrial">Industrial Facility / Warehouse</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field form-field--full">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+                        <label for="calc-bill" class="form-label">Average Monthly Electricity Bill ($ USD)</label>
+                        <input type="number" id="calc-bill" class="form-input tabular" min="40" max="25000" step="10"
+                          value="280" style="width:130px;padding:0.5rem 0.75rem;text-align:end;font-weight:700;">
+                      </div>
+                      <input type="range" id="calc-bill-range" class="range-slider" min="50" max="3000" step="10"
+                        value="280" aria-label="Monthly electricity bill slider" style="margin-block-start:0.5rem;">
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-tariff" class="form-label">Utility Tariff Rate ($ / kWh)</label>
+                      <input type="number" id="calc-tariff" class="form-input tabular" min="0.06" max="0.85" step="0.01"
+                        value="0.21">
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-sun-hours" class="form-label">Peak Sun Hours / Day</label>
+                      <select id="calc-sun-hours" class="form-select">
+                        <option value="3.8">3.8 hrs — Northern / Cloudy</option>
+                        <option value="4.5">4.5 hrs — Temperate Avg</option>
+                        <option value="5.0" selected>5.0 hrs — High Solar Belt</option>
+                        <option value="6.1">6.1 hrs — Arid / Southwest Sun</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-shade" class="form-label">Roof Exposure &amp; Shading</label>
+                      <select id="calc-shade" class="form-select">
+                        <option value="1.0">Unshaded South Roof (100%)</option>
+                        <option value="0.92" selected>South-West / Optimal (92%)</option>
+                        <option value="0.85">East-West Split Roof (85%)</option>
+                        <option value="0.74">Partial Tree Shading (74%)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-battery" class="form-label">Battery Storage Add-On</label>
+                      <select id="calc-battery" class="form-select">
+                        <option value="0">Grid-Tie Only (0 kWh)</option>
+                        <option value="15.4" selected>1× VaultCell (15.4 kWh LFP)</option>
+                        <option value="30.8">2× VaultCell (30.8 kWh LFP)</option>
+                        <option value="46.2">3× VaultCell (46.2 kWh Whole-Site)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-credit" class="form-label">Clean Energy Tax Credit</label>
+                      <select id="calc-credit" class="form-select">
+                        <option value="0.30" selected>30% Standard ITC Credit</option>
+                        <option value="0.40">40% Bonus / Commercial ITC</option>
+                        <option value="0.00">0% Without Tax Credit</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="calc-escalator" class="form-label">Annual Utility Escalation</label>
+                      <select id="calc-escalator" class="form-select">
+                        <option value="0.032" selected>+3.2% / yr Baseline</option>
+                        <option value="0.042">+4.2% / yr Growth Tariff</option>
+                        <option value="0.055">+5.5% / yr Peak Grid Inflation</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field form-field--full">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <label for="calc-offset" class="form-label">Target Clean Energy Offset</label>
+                        <strong id="calc-offset-val" class="tabular" style="color:var(--text-accent);">95%</strong>
+                      </div>
+                      <input type="range" id="calc-offset" class="range-slider" min="50" max="100" step="5" value="95"
+                        style="margin-block-start:0.5rem;">
+                    </div>
+                  </div>
+                  </div>
+
+                  <div class="ec-panel-extra">
+                    <div class="ec-panel-extra__head">
+                      <span class="ec-panel-extra__title">Calibrated Engineering Assumptions</span>
+                      <span class="badge">STC / NOCT Basis</span>
+                    </div>
+
+                    <div class="ec-model-constants">
+                      <div class="ec-const-chip">
+                        <strong class="tabular">0.84 Derate</strong>
+                        <span>Inverter &amp; Wiring Loss</span>
+                      </div>
+                      <div class="ec-const-chip">
+                        <strong class="tabular">-0.29%/°C</strong>
+                        <span>N-Type Thermal Spec</span>
+                      </div>
+                      <div class="ec-const-chip">
+                        <strong class="tabular">87.4% Yr-30</strong>
+                        <span>Guaranteed Output Floor</span>
+                      </div>
+                    </div>
+
+                    <div class="ec-panel-extra__head" style="margin-block-start:0.25rem;">
+                      <span class="ec-panel-extra__title">Benchmark Matched Hardware Stack</span>
+                      <a href="products.html" style="font-family:var(--font-heading);font-size:0.78rem;font-weight:700;color:var(--text-accent);">Inspect Specs &rarr;</a>
+                    </div>
+
+                    <div class="ec-hw-pairing">
+                      <a href="product-details.html?id=helios-580-nt" class="ec-hw-item">
+                        <span class="ec-hw-item__cat">Solar Array</span>
+                        <strong>HeliosCore 580W</strong>
+                      </a>
+                      <a href="product-details.html?id=aurorapro-12k" class="ec-hw-item">
+                        <span class="ec-hw-item__cat">Hybrid Inverter</span>
+                        <strong>AuroraPro 12kW</strong>
+                      </a>
+                      <a href="product-details.html?id=vaultcell-15lfp" class="ec-hw-item">
+                        <span class="ec-hw-item__cat">LFP Storage</span>
+                        <strong>VaultCell 15.4 kWh</strong>
+                      </a>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- RIGHT: DYNAMIC TELEMETRY RESULTS -->
+                  <aside class="calc-results-panel" aria-live="polite" data-reveal="right" data-delay="1">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                      <span class="live-pulse">Live Estimate Engine</span>
+                      <span class="badge badge--dark">Preliminary Estimate</span>
+                    </div>
+
+                    <div class="calc-hero-metric">
+                      <div>
+                        <span style="font-size:0.82rem;color:var(--text-inverse-muted);display:block;">Estimated
+                          Recommended Capacity</span>
+                        <span class="calc-hero-metric__val tabular" id="out-kw">7.5 kW</span>
+                        <div style="margin-block-start:0.45rem;">
+                          <strong id="out-panels" class="tabular"
+                            style="display:block;font-family:var(--font-heading);">13 panels (580W)</strong>
+                          <span id="out-area" class="tabular"
+                            style="font-size:0.82rem;color:var(--text-inverse-muted);">34 m² (366 sq ft)</span>
+                        </div>
+                      </div>
+                      <div class="calc-gauge-wrap" aria-label="Target Solar Bill Offset Radial Gauge">
+                        <svg class="calc-gauge-svg" viewBox="0 0 92 92">
+                          <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(220,232,216,0.16)" stroke-width="7" />
+                          <circle id="calc-gauge-arc" class="calc-gauge-arc" cx="46" cy="46" r="38" fill="none"
+                            stroke="#B6D957" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76"
+                            stroke-dashoffset="12" />
+                        </svg>
+                        <span class="calc-gauge-label tabular" id="calc-gauge-label">95%</span>
+                      </div>
+                    </div>
+
+                    <div
+                      style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-inverse-muted);">
+                      <span>Estimated Solar Bill Offset Coverage</span>
+                      <span>Target Coverage</span>
+                    </div>
+                    <div class="calc-bar-track">
+                      <div class="calc-bar-fill" id="out-offset-bar" style="width:95%;"></div>
+                    </div>
+
+                    <div class="calc-metrics-grid">
+                        <div class="calc-metric-box ec-metric-box">
+                          <span>Est. Monthly Usage</span>
+                          <strong class="tabular" id="out-monthly-kwh">1,333 kWh / mo</strong>
+                        </div>
+                          <div class="calc-metric-box ec-metric-box">
+                            <span>Est. Annual Generation</span>
+                            <strong class="tabular" id="out-annual-gen">11,480 kWh / yr</strong>
+                          </div>
+                            <div class="calc-metric-box ec-metric-box">
+                              <span>Approx. Gross Turnkey Cost</span>
+                              <strong class="tabular" id="out-gross-cost">$27,250</strong>
+                            </div>
+                              <div class="calc-metric-box ec-metric-box">
+                                <span>Est. Net Cost (After 30% Credit)</span>
+                                <strong class="tabular text-lime" id="out-net-cost">$19,075</strong>
+                              </div>
+                                <div class="calc-metric-box ec-metric-box">
+                                  <span>Est. Year-1 Bill Savings</span>
+                                  <strong class="tabular text-gold" id="out-annual-savings">$2,410 / yr</strong>
+                                </div>
+                                  <div class="calc-metric-box ec-metric-box">
+                                    <span>Est. 25-Year Net Savings</span>
+                                    <strong class="tabular text-lime" id="out-25yr-savings">$66,800</strong>
+                                  </div>
+                                    <div class="calc-metric-box ec-metric-box">
+                                      <span>Est. Payback Period</span>
+                                      <strong class="tabular" id="out-payback">~7.9 Years</strong>
+                                    </div>
+                                      <div class="calc-metric-box ec-metric-box">
+                                        <span>Est. CO2 Offset / Year</span>
+                                        <strong class="tabular" id="out-co2">4.7 tons / yr</strong>
+                                      </div>
+                                    </div>
+
+                                    <p
+                                      style="font-size:0.84rem;color:var(--text-inverse-muted);margin-block-end:1.35rem;">
+                                      Environmental Equivalent: planting approximately <strong id="out-trees"
+                                        class="text-lime tabular">212 mature trees</strong> every year. Values shown are
+                                      preliminary estimates only.
+                                    </p>
+
+                                    <a id="out-quote-link" href="request-quote.html"
+                                      class="btn btn--lime btn--lg btn--block">
+                                      Send Estimate to Quote Request
+                                      <svg class="icon-directional" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2">
+                                        <path d="M5 12h14M13 5l7 7-7 7" />
+                                      </svg>
+                                    </a>
+                  </aside>
+            </div>
+
+            <div class="ec-disclaimer-note" role="note" data-reveal>
+              <span class="ec-disclaimer-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <p><strong>Preliminary Engineering Disclosure:</strong> All capacity, incentive, savings, and payback outputs are <em>engineering estimates</em> modeled from user-supplied tariff and shading inputs. Exact structural sizing requires an on-site LiDAR and main service panel inspection.</p>
+            </div>
           </div>
+    </section>
+
+    <!-- 2. 25-YEAR CUMULATIVE WEALTH TRAJECTORY (NEW SECTION 1/4) -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="ec-section-head" data-reveal>
+          <span class="eyebrow">25-Year Wealth Curve</span>
+          <h2 class="ec-section-title">Outpace utility rate inflation over 25+ years.</h2>
+          <p class="ec-section-sub">Compare compounding solar equity against escalating utility bills across standard
+            residential tariffs, high-rate coastal grids, and commercial MACRS depreciation.</p>
         </div>
 
-        <div class="calculator-layout">
-          <!-- LEFT: EDITABLE INPUTS -->
-          <form class="calc-panel" id="solar-calculator-form">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:1.5rem;gap:1rem;">
-              <h2 style="font-size:1.55rem;">Configure Site Parameters</h2>
-              <button type="button" class="btn btn--outline btn--sm" id="calc-reset">Reset</button>
+        <div class="ec-wealth-shell" data-ec-wealth data-reveal>
+          <div class="vector-stage__grid" aria-hidden="true"></div>
+          <div class="ec-wealth-top">
+            <span class="live-pulse">Interactive Financial Horizon</span>
+            <div class="ec-wealth-tabs" role="group" aria-label="Select 25-year tariff scenario">
+              <button type="button" class="vector-mode-btn is-active" data-ec-curve="standard" aria-pressed="true">01 ·
+                Residential (+3.2% Rate)</button>
+              <button type="button" class="vector-mode-btn" data-ec-curve="high-tariff" aria-pressed="false">02 ·
+                Coastal TOU (+5.1% Rate)</button>
+              <button type="button" class="vector-mode-btn" data-ec-curve="commercial" aria-pressed="false">03 ·
+                Commercial + MACRS</button>
             </div>
+          </div>
 
-            <div class="form-grid">
-              <div class="form-field form-field--full">
-                <label for="calc-property" class="form-label">Property &amp; Sector Category</label>
-                <select id="calc-property" class="form-select">
-                  <option value="residential">Residential Home / Villa</option>
-                  <option value="commercial">Commercial Office / Retail / Carport</option>
-                  <option value="industrial">Industrial Facility / Warehouse</option>
-                </select>
-              </div>
+          <div class="ec-wealth-grid">
+            <div class="ec-wealth-svg-card">
+              <svg viewBox="0 0 640 215" width="100%" role="img"
+                aria-label="25-Year Solar Net Equity Trajectory vs Utility Escalation Chart">
+                <defs>
+                  <linearGradient id="ecSolarGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#B6D957" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#B6D957" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <line x1="50" y1="32" x2="620" y2="32" stroke="rgba(220,232,216,0.1)" />
+                <line x1="50" y1="84" x2="620" y2="84" stroke="rgba(220,232,216,0.1)" />
+                <line x1="50" y1="136" x2="620" y2="136" stroke="rgba(220,232,216,0.16)" stroke-dasharray="4 4" />
+                <line x1="50" y1="184" x2="620" y2="184" stroke="rgba(220,232,216,0.22)" />
 
-              <div class="form-field form-field--full">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
-                  <label for="calc-bill" class="form-label">Average Monthly Electricity Bill ($ USD)</label>
-                  <input type="number" id="calc-bill" class="form-input tabular" min="40" max="25000" step="10" value="280" style="width:130px;padding:0.5rem 0.75rem;text-align:end;font-weight:700;">
+                <text x="10" y="36" fill="#B6D957" font-family="Inter, sans-serif" font-size="9"
+                  font-weight="800">+HIGH</text>
+                <text x="10" y="140" fill="#F2B84B" font-family="Inter, sans-serif" font-size="9"
+                  font-weight="700">EVEN</text>
+
+                <!-- Utility Cost Escalation Line -->
+                <path d="M52 170 C180 162, 340 138, 480 106 C540 92, 584 78, 616 68" fill="none" stroke="#F2B84B"
+                  stroke-width="2" stroke-dasharray="6 5" data-ec-util-path />
+                <!-- Net Solar Equity Growth Curve -->
+                <path d="M52 178 C160 156, 300 110, 440 62 C520 36, 580 26, 616 20" fill="none" stroke="#B6D957"
+                  stroke-width="3" stroke-linecap="round" class="pd-ds-curve" data-ec-solar-path />
+                <!-- Payback Crossover Beacon -->
+                <circle cx="204" cy="144" r="6" fill="#F2B84B" stroke="#0D191A" stroke-width="2" class="anim-pulse-glow"
+                  data-ec-be-dot />
+
+                <text x="54" y="203" fill="#AFC3B6" font-family="Manrope, sans-serif" font-size="9"
+                  font-weight="700">YEAR 1</text>
+                <text x="240" y="203" fill="#F2B84B" font-family="Manrope, sans-serif" font-size="9" font-weight="800"
+                  text-anchor="middle">PAYBACK CROSSOVER</text>
+                <text x="616" y="203" fill="#B6D957" font-family="Manrope, sans-serif" font-size="9" font-weight="800"
+                  text-anchor="end">YEAR 25 EQUITY</text>
+              </svg>
+
+              <div class="ec-wealth-kpis">
+                <div class="ec-wealth-kpi">
+                  <span>Break-Even Horizon</span>
+                  <strong class="tabular" data-ec-be-val>~6.4 Years</strong>
                 </div>
-                <input type="range" id="calc-bill-range" class="range-slider" min="50" max="3000" step="10" value="280" aria-label="Monthly electricity bill slider" style="margin-block-start:0.5rem;">
-              </div>
-
-              <div class="form-field">
-                <label for="calc-tariff" class="form-label">Utility Tariff Rate ($ / kWh)</label>
-                <input type="number" id="calc-tariff" class="form-input tabular" min="0.06" max="0.85" step="0.01" value="0.21">
-              </div>
-
-              <div class="form-field">
-                <label for="calc-sun-hours" class="form-label">Peak Sun Hours / Day</label>
-                <select id="calc-sun-hours" class="form-select">
-                  <option value="3.8">3.8 hrs — Northern / Cloudy</option>
-                  <option value="4.5">4.5 hrs — Temperate Avg</option>
-                  <option value="5.0" selected>5.0 hrs — High Solar Belt</option>
-                  <option value="6.1">6.1 hrs — Arid / Southwest Sun</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="calc-shade" class="form-label">Roof Exposure &amp; Shading</label>
-                <select id="calc-shade" class="form-select">
-                  <option value="1.0">Unshaded South Roof (100%)</option>
-                  <option value="0.92" selected>South-West / Optimal (92%)</option>
-                  <option value="0.85">East-West Split Roof (85%)</option>
-                  <option value="0.74">Partial Tree Shading (74%)</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="calc-battery" class="form-label">Battery Storage Add-On</label>
-                <select id="calc-battery" class="form-select">
-                  <option value="0">Grid-Tie Only (0 kWh)</option>
-                  <option value="15.4" selected>1× VaultCell (15.4 kWh LFP)</option>
-                  <option value="30.8">2× VaultCell (30.8 kWh LFP)</option>
-                  <option value="46.2">3× VaultCell (46.2 kWh Whole-Site)</option>
-                </select>
-              </div>
-
-              <div class="form-field form-field--full">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <label for="calc-offset" class="form-label">Target Clean Energy Offset</label>
-                  <strong id="calc-offset-val" class="tabular" style="color:var(--text-accent);">95%</strong>
+                <div class="ec-wealth-kpi">
+                  <span>Est. 25-Yr Net Surplus</span>
+                  <strong class="tabular" data-ec-net-val>$66,800</strong>
                 </div>
-                <input type="range" id="calc-offset" class="range-slider" min="50" max="100" step="5" value="95" style="margin-block-start:0.5rem;">
-              </div>
-            </div>
-          </form>
-
-          <!-- RIGHT: DYNAMIC TELEMETRY RESULTS -->
-          <aside class="calc-results-panel" aria-live="polite">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-              <span class="live-pulse">Live Estimate Engine</span>
-              <span class="badge badge--dark">Preliminary Estimate</span>
-            </div>
-
-            <div class="calc-hero-metric">
-              <div>
-                <span style="font-size:0.82rem;color:var(--text-inverse-muted);display:block;">Estimated Recommended Capacity</span>
-                <span class="calc-hero-metric__val tabular" id="out-kw">7.5 kW</span>
-                <div style="margin-block-start:0.45rem;">
-                  <strong id="out-panels" class="tabular" style="display:block;font-family:var(--font-heading);">13 panels (580W)</strong>
-                  <span id="out-area" class="tabular" style="font-size:0.82rem;color:var(--text-inverse-muted);">34 m² (366 sq ft)</span>
+                <div class="ec-wealth-kpi">
+                  <span>Tax &amp; Rate Basis</span>
+                  <strong class="tabular" data-ec-rate-val>+3.2% / yr</strong>
                 </div>
               </div>
-              <div class="calc-gauge-wrap" aria-label="Target Solar Bill Offset Radial Gauge">
-                <svg class="calc-gauge-svg" viewBox="0 0 92 92">
-                  <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(220,232,216,0.16)" stroke-width="7"/>
-                  <circle id="calc-gauge-arc" class="calc-gauge-arc" cx="46" cy="46" r="38" fill="none" stroke="#B6D957" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="12"/>
+            </div>
+
+            <div class="ec-wealth-side">
+              <div class="ec-wealth-step">
+                <span class="ec-wealth-step__tag">Stage 01 · Year 1</span>
+                <h3>30% Clean Energy Tax Credit Applied</h3>
+                <p>Immediate federal credit capture slashes gross system cost by nearly one-third at your very first
+                  annual filing cycle.</p>
+              </div>
+              <div class="ec-wealth-step">
+                <span class="ec-wealth-step__tag">Stage 02 · Years 4–7</span>
+                <h3>Capital Break-Even Crossover</h3>
+                <p>Avoided utility bills and time-of-use battery arbitrage fully amortize hardware investment while
+                  utility bills keep compounding.</p>
+              </div>
+              <div class="ec-wealth-step">
+                <span class="ec-wealth-step__tag">Stage 03 · Years 8–25+</span>
+                <h3>Protected Zero-Fuel Clean Energy Equity</h3>
+                <p>Backed by SunGrid’s 87.4% Yr-30 linear warranty floor, post-payback sunlight delivers pure cumulative
+                  property savings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGIONAL IRRADIANCE & DERATE REFERENCE MATRIX (NEW SECTION 2/4) -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="ec-section-head" data-reveal>
+          <span class="eyebrow eyebrow--light">Site Input Benchmarks</span>
+          <h2 class="ec-section-title">Match regional sun hours &amp; derate curves in one click.</h2>
+          <p class="ec-section-sub">Click any solar zone below to load its calibrated peak sun-hour multiplier directly
+            into the interactive sizing estimator above.</p>
+        </div>
+
+        <div class="ec-zone-grid">
+          <article class="ec-zone-card" data-reveal="zoom" data-tilt-card>
+            <span class="badge badge--dark">Northern / Marine</span>
+            <span class="ec-zone-card__val tabular">3.8 hrs</span>
+            <h3>Cool Temperate Regions</h3>
+            <p>Pacific Northwest, Northern Europe, and UK. Bifacial N-Type panels offset lower ambient insolation with
+              cooler silicon voltages.</p>
+            <div class="ec-zone-bar"><span class="ec-zone-bar__fill" style="--ec-pct:62%;"></span></div>
+            <button type="button" class="btn btn--outline-light btn--sm" data-apply-sun="3.8"
+              style="margin-block-start:0.5rem;">Apply 3.8 hrs/day</button>
+          </article>
+
+          <article class="ec-zone-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <span class="badge badge--dark">Temperate Average</span>
+            <span class="ec-zone-card__val tabular">4.5 hrs</span>
+            <h3>Mid-Latitude Suburban</h3>
+            <p>Midwest, Mid-Atlantic, New England, and Central Europe. Ideal seasonal self-consumption paired with 15.4
+              kWh LFP buffers.</p>
+            <div class="ec-zone-bar"><span class="ec-zone-bar__fill" style="--ec-pct:74%;"></span></div>
+            <button type="button" class="btn btn--outline-light btn--sm" data-apply-sun="4.5"
+              style="margin-block-start:0.5rem;">Apply 4.5 hrs/day</button>
+          </article>
+
+          <article class="ec-zone-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <span class="badge badge--dark">Sun Belt Baseline</span>
+            <span class="ec-zone-card__val tabular">5.0 hrs</span>
+            <h3>High-Yield Mediterranean</h3>
+            <p>California, Texas, Florida, and Southern Europe. Delivers balanced year-round daytime export alongside
+              evening peak-shaving.</p>
+            <div class="ec-zone-bar"><span class="ec-zone-bar__fill" style="--ec-pct:85%;"></span></div>
+            <button type="button" class="btn btn--outline-light btn--sm" data-apply-sun="5.0"
+              style="margin-block-start:0.5rem;">Apply 5.0 hrs/day</button>
+          </article>
+
+          <article class="ec-zone-card" data-reveal="zoom" data-delay="3" data-tilt-card>
+            <span class="badge badge--dark">Peak Arid Basin</span>
+            <span class="ec-zone-card__val tabular">6.1 hrs</span>
+            <h3>Desert &amp; Southwest Sun</h3>
+            <p>Arizona, Nevada, New Mexico, and Iberia. Ultra-low -0.29%/°C N-Type coefficient prevents extreme-heat
+              cell voltage sag.</p>
+            <div class="ec-zone-bar"><span class="ec-zone-bar__fill" style="--ec-pct:97%;"></span></div>
+            <button type="button" class="btn btn--lime btn--sm" data-apply-sun="6.1"
+              style="margin-block-start:0.5rem;">Apply 6.1 hrs/day</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CREDITS, BATTERY ARBITRAGE & EV ECONOMICS (NEW SECTION 3/4) -->
+    <section class="section">
+      <div class="container">
+        <div class="ec-section-head" data-reveal>
+          <span class="eyebrow">Savings Levers</span>
+          <h2 class="ec-section-title">Three multipliers driving faster payback.</h2>
+          <p class="ec-section-sub">Combine tax-credit capture, evening rate-spread arbitrage, and surplus EV charging
+            to compress return horizons across residential and fleet budgets.</p>
+        </div>
+
+        <div class="ec-econ-grid">
+          <article class="ec-econ-card" data-reveal="zoom" data-tilt-card>
+            <div class="ec-econ-card__top">
+              <span class="badge">01 · Clean Energy Credit</span>
+              <span class="ec-econ-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg></span>
+            </div>
+            <h3>30% Turnkey Hardware &amp; Storage Credit</h3>
+            <p>Applies directly to rooftop panels, hybrid inverters, racking structures, structural permitting labor,
+              and standalone VaultCell LFP storage banks.</p>
+            <div class="ec-econ-card__foot">
+              <span>CapEx Impact</span>
+              <span>-30% Day-One Net Basis</span>
+            </div>
+          </article>
+
+          <article class="ec-econ-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="ec-econ-card__top">
+              <span class="badge badge--gold">02 · Rate Arbitrage</span>
+              <span class="ec-econ-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="7" width="12" height="14" rx="2" />
+                  <path d="M10 3h4v4h-4z" />
+                  <path d="M12 11v6" />
+                </svg></span>
+            </div>
+            <h3>Time-of-Use Peak Window Dispatch</h3>
+            <p>Utility TOU tiers charge up to 3× more between 4 PM and 9 PM. VaultCell banks capture surplus midday sun
+              and discharge automatically into peak windows.</p>
+            <div class="ec-econ-card__foot">
+              <span>Arbitrage</span>
+              <span>Avoids $0.45+/kWh Peaks</span>
+            </div>
+          </article>
+
+          <article class="ec-econ-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="ec-econ-card__top">
+              <span class="badge">03 · EV Bypass</span>
+              <span class="ec-econ-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg></span>
+            </div>
+            <h3>Zero-Fuel Excess Solar EV Charging</h3>
+            <p>GridLink 22kW modulates vehicle charging down to 1A steps using spare daytime rooftop harvest, cutting
+              payback windows by 1.4–2.1 years.</p>
+            <div class="ec-econ-card__foot">
+              <span>Velocity</span>
+              <span>Up to 2.1 Yrs Faster ROI</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ENGINEERING AUDIT & PROPOSAL CTA (NEW SECTION 4/4) -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="ec-cta-shell" data-reveal>
+          <canvas class="solar-canvas" aria-hidden="true"></canvas>
+          <div class="ec-cta-inner">
+            <span class="eyebrow eyebrow--light">Exact Engineering Quote</span>
+            <h2>Ready to turn estimates into a PE-stamped proposal?</h2>
+            <p>Lock in conservative shade-modeled kWh guarantees, structural wind-load verification, and itemized
+              hardware pricing delivered in 48 hours.</p>
+            <div class="ec-cta-actions">
+              <a href="request-quote.html" class="btn btn--lime btn--lg">
+                Request Engineering Audit
+                <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
                 </svg>
-                <span class="calc-gauge-label tabular" id="calc-gauge-label">95%</span>
-              </div>
+              </a>
+              <a href="products.html" class="btn btn--outline-light btn--lg">Inspect Hardware Catalog</a>
+              <a href="solutions.html" class="btn btn--outline-light btn--lg">Explore Turnkey Solutions</a>
             </div>
+          </div>
 
-            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-inverse-muted);">
-              <span>Estimated Solar Bill Offset Coverage</span>
-              <span>Target Coverage</span>
+          <div class="ec-cta-metrics">
+            <div class="ec-cta-metric">
+              <span class="ec-cta-metric__val">48-Hr LiDAR Study</span>
+              <span class="ec-cta-metric__lbl">Custom array &amp; shading CAD layout</span>
             </div>
-            <div class="calc-bar-track">
-              <div class="calc-bar-fill" id="out-offset-bar" style="width:95%;"></div>
+            <div class="ec-cta-metric">
+              <span class="ec-cta-metric__val">87.4% Yr-30 SLA</span>
+              <span class="ec-cta-metric__lbl">Conservative yield backed in writing</span>
             </div>
-
-            <div class="calc-metrics-grid">
-              <div class="calc-metric-box">
-                <span>Est. Monthly Usage</span>
-                <strong class="tabular" id="out-monthly-kwh">1,333 kWh / mo</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. Annual Generation</span>
-                <strong class="tabular" id="out-annual-gen">11,480 kWh / yr</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Approx. Gross Turnkey Cost</span>
-                <strong class="tabular" id="out-gross-cost">$27,250</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. Net Cost (After 30% Credit)</span>
-                <strong class="tabular text-lime" id="out-net-cost">$19,075</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. Year-1 Bill Savings</span>
-                <strong class="tabular text-gold" id="out-annual-savings">$2,410 / yr</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. 25-Year Net Savings</span>
-                <strong class="tabular text-lime" id="out-25yr-savings">$66,800</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. Payback Period</span>
-                <strong class="tabular" id="out-payback">~7.9 Years</strong>
-              </div>
-              <div class="calc-metric-box">
-                <span>Est. CO2 Offset / Year</span>
-                <strong class="tabular" id="out-co2">4.7 tons / yr</strong>
-              </div>
+            <div class="ec-cta-metric">
+              <span class="ec-cta-metric__val">Zero Obligation</span>
+              <span class="ec-cta-metric__lbl">Direct NABCEP engineer review</span>
             </div>
-
-            <p style="font-size:0.84rem;color:var(--text-inverse-muted);margin-block-end:1.35rem;">
-              Environmental Equivalent: planting approximately <strong id="out-trees" class="text-lime tabular">212 mature trees</strong> every year. Values shown are preliminary estimates only.
-            </p>
-
-            <a id="out-quote-link" href="request-quote.html" class="btn btn--lime btn--lg btn--block">
-              Send Estimate to Quote Request
-              <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -364,18 +790,30 @@
             <span class="brand__mark" aria-hidden="true">
               <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
                 <g class="brand__rays">
-                  <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
-                  <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
-                  <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
-                  <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
-                  <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+                  <path
+                    d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z"
+                    fill="#FFE08A" />
+                  <path
+                    d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z"
+                    fill="#FAD06C" />
+                  <path
+                    d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z"
+                    fill="#FAD06C" />
+                  <path
+                    d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z"
+                    fill="#F2B84B" />
+                  <path
+                    d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z"
+                    fill="#F2B84B" />
                 </g>
-                <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
-                <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
-                <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
-                <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
-                <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+                <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A" />
+                <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55" />
+                <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957"
+                  stroke-width="2.3" stroke-linejoin="round" />
+                <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65" />
+                <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8"
+                  stroke-opacity="0.9" />
               </svg>
             </span>
             <span class="brand__wordmark">
@@ -383,12 +821,37 @@
               <span class="brand__tag">Solar Energy</span>
             </span>
           </a>
-          <p class="footer-company-desc">SunGrid designs and installs architectural solar roofs, high-efficiency N-Type photovoltaic arrays, hybrid inverters and cobalt-free LFP battery storage for homes, businesses and utility campuses — engineered for decades of clean, independent power.</p>
+          <p class="footer-company-desc">SunGrid designs and installs architectural solar roofs, high-efficiency N-Type
+            photovoltaic arrays, hybrid inverters and cobalt-free LFP battery storage for homes, businesses and utility
+            campuses — engineered for decades of clean, independent power.</p>
           <ul class="footer-socials" aria-label="SunGrid on social media">
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 3.678a8.322 8.322 0 1 1 0 16.644 8.322 8.322 0 0 1 0-16.644zM12 8.163a3.837 3.837 0 1 0 0 7.674 3.837 3.837 0 0 0 0-7.674zm7.846-2.41a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg></a></li>
-            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a></li>
-            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.291 19.491h2.039L6.486 3.24H4.298z"></path></svg></a></li>
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 3.678a8.322 8.322 0 1 1 0 16.644 8.322 8.322 0 0 1 0-16.644zM12 8.163a3.837 3.837 0 1 0 0 7.674 3.837 3.837 0 0 0 0-7.674zm7.846-2.41a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z">
+                  </path>
+                </svg></a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z">
+                  </path>
+                </svg></a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.291 19.491h2.039L6.486 3.24H4.298z">
+                  </path>
+                </svg></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z">
+                  </path>
+                </svg></a></li>
           </ul>
         </div>
 
@@ -411,19 +874,36 @@
           <h2 class="footer-heading">Contact Us</h2>
           <ul class="footer-contact-list">
             <li>
-              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
               <span>540 Brannan Street, Suite 400<br>San Francisco, CA 94107</span>
             </li>
             <li>
-              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.61a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.46-1.21a2 2 0 0 1 2.11-.45c.83.31 1.71.53 2.61.65A2 2 0 0 1 22 16.92z"></path></svg>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.61a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.46-1.21a2 2 0 0 1 2.11-.45c.83.31 1.71.53 2.61.65A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
               <a href="tel:+14158904420">+1 (415) 890-4420</a>
             </li>
             <li>
-              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
               <a href="mailto:hello@sungrid.energy">hello@sungrid.energy</a>
             </li>
             <li>
-              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
               <span>Mon–Sat · 7:00 AM – 7:00 PM PT<br>24/7 emergency support</span>
             </li>
           </ul>
@@ -431,13 +911,18 @@
 
         <div class="footer-col footer-col--newsletter">
           <h2 class="footer-heading">Newsletter</h2>
-          <p class="footer-newsletter-desc">Get solar engineering insights, product news and exclusive offers from SunGrid, straight to your inbox.</p>
+          <p class="footer-newsletter-desc">Get solar engineering insights, product news and exclusive offers from
+            SunGrid, straight to your inbox.</p>
           <form class="footer-newsletter-form" data-newsletter-form>
             <label class="sr-only" for="footer-newsletter-email">Email address</label>
-            <input id="footer-newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            <input id="footer-newsletter-email" type="email" name="email" placeholder="Your email address"
+              autocomplete="email" required>
             <button type="submit">
               Subscribe
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
             </button>
           </form>
         </div>
@@ -456,10 +941,14 @@
     </div>
   </footer>
 
-  <button type="button" class="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 15l-6-6-6 6"/></svg></button>
+  <button type="button" class="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2.4">
+      <path d="M18 15l-6-6-6 6" />
+    </svg></button>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
   <script src="assets/js/calculator.js" defer></script>
 </body>
+
 </html>
