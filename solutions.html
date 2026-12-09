@@ -193,113 +193,372 @@
       </div>
     </section>
 
+    <!-- 1. DEPLOYMENT SECTORS CATALOG -->
     <section class="section">
       <div class="container">
-        <div class="filter-bar" data-reveal>
-          <div class="filter-pills" id="solutions-filters" role="group" aria-label="Filter solar solutions">
-            <button type="button" class="filter-pill is-active" data-filter="All">All Solutions</button>
-            <button type="button" class="filter-pill" data-filter="Residential">Residential</button>
-            <button type="button" class="filter-pill" data-filter="Commercial">Commercial</button>
-            <button type="button" class="filter-pill" data-filter="Industrial">Industrial</button>
-            <button type="button" class="filter-pill" data-filter="Hybrid">Hybrid + Storage</button>
-            <button type="button" class="filter-pill" data-filter="Off-Grid">Off-Grid</button>
-            <button type="button" class="filter-pill" data-filter="Utility Scale">Utility Scale</button>
-          </div>
-          <a href="energy-calculator.html" class="btn btn--outline btn--sm">Size Your System</a>
+        <div class="sol-section-head" data-reveal>
+          <span class="eyebrow">Deployment Sectors</span>
+          <h2 class="sol-section-title">Six engineered architectures built for any electrical load.</h2>
+          <p class="sol-section-sub">Filter turnkey SunGrid deployments across residential architecture, commercial carports, industrial facilities, hybrid microgrids, off-grid sites, and utility parks.</p>
         </div>
 
-        <div class="grid grid-3" id="solutions-grid"></div>
+        <div class="sol-toolbar" data-reveal>
+          <div class="filter-bar">
+            <div class="filter-pills" id="solutions-filters" role="group" aria-label="Filter solar solutions">
+              <button type="button" class="filter-pill is-active" data-filter="All">All Solutions</button>
+              <button type="button" class="filter-pill" data-filter="Residential">Residential</button>
+              <button type="button" class="filter-pill" data-filter="Commercial">Commercial</button>
+              <button type="button" class="filter-pill" data-filter="Industrial">Industrial</button>
+              <button type="button" class="filter-pill" data-filter="Hybrid">Hybrid + Storage</button>
+              <button type="button" class="filter-pill" data-filter="Off-Grid">Off-Grid</button>
+              <button type="button" class="filter-pill" data-filter="Utility Scale">Utility Scale</button>
+            </div>
+            <a href="energy-calculator.html" class="btn btn--outline btn--sm">Size Your System</a>
+          </div>
+        </div>
+
+        <div class="grid grid-3 sol-catalog-grid" id="solutions-grid"></div>
       </div>
     </section>
 
-    <!-- ARCHITECTURE COMPARISON TABLE -->
+    <!-- 2. SYSTEM COMPARISON MATRIX -->
     <section class="section section--surface">
       <div class="container">
-        <div class="section__header" data-reveal>
-          <div class="section__title-wrap">
-            <span class="eyebrow">System Comparison</span>
-            <h2>Compare architecture specs at a glance.</h2>
-          </div>
+        <div class="sol-section-head" data-reveal>
+          <span class="eyebrow">Architecture Comparison</span>
+          <h2 class="sol-section-title">Compare capacity, storage &amp; payback at a glance.</h2>
+          <p class="sol-section-sub">Evaluate kW/MW scale bands, battery pairing options, blackout switchover thresholds, and typical payback timelines side by side.</p>
         </div>
 
-        <div class="table-wrap" data-reveal>
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>System Architecture</th>
-                <th>Capacity Band</th>
-                <th>Battery Storage</th>
-                <th>Outage Protection</th>
-                <th>Typical Net Payback</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Residential Rooftop</strong></td>
-                <td class="tabular">5 – 24 kW</td>
-                <td>Optional LFP</td>
-                <td>With Hybrid Upgrade</td>
-                <td class="tabular">4.5 – 6.5 Years</td>
-                <td><a href="solution-details.html?solution=residential" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-              <tr>
-                <td><strong>Hybrid Solar + LFP</strong></td>
-                <td class="tabular">10 – 500 kW</td>
-                <td>15.4 – 1,200 kWh</td>
-                <td>&lt;10 ms Sub-Cycle UPS</td>
-                <td class="tabular">4.8 – 6.8 Years</td>
-                <td><a href="solution-details.html?solution=hybrid" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-              <tr>
-                <td><strong>Commercial &amp; Carport</strong></td>
-                <td class="tabular">50 kW – 1.5 MW</td>
-                <td>Peak-Shaving BESS</td>
-                <td>Critical Circuit Island</td>
-                <td class="tabular">3.2 – 4.8 Years</td>
-                <td><a href="solution-details.html?solution=commercial" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-              <tr>
-                <td><strong>Industrial High-Load</strong></td>
-                <td class="tabular">500 kW – 15 MW</td>
-                <td>1 – 20 MWh Container</td>
-                <td>Genset Sync Microgrid</td>
-                <td class="tabular">2.8 – 4.2 Years</td>
-                <td><a href="solution-details.html?solution=industrial" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-              <tr>
-                <td><strong>Off-Grid Autonomous</strong></td>
-                <td class="tabular">8 – 250 kW</td>
-                <td>72–120 Hr Autonomy</td>
-                <td>100% Grid Independent</td>
-                <td class="tabular">Immediate Line Avoided</td>
-                <td><a href="solution-details.html?solution=offgrid" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-              <tr>
-                <td><strong>Utility Solar &amp; Agrivoltaic</strong></td>
-                <td class="tabular">2 – 100+ MW</td>
-                <td>Grid-Forming BESS</td>
-                <td>Substation Frequency</td>
-                <td class="tabular">4.0 – 5.5 Years PPA</td>
-                <td><a href="solution-details.html?solution=utility" class="btn btn--outline btn--sm">View Details</a></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="sol-table-card" data-reveal>
+          <div class="sol-table-head">
+            <div>
+              <span class="badge">Deployment Benchmarks</span>
+              <h3 style="margin-block-start:0.4rem;">Architecture &amp; Commissioning Spec Matrix</h3>
+            </div>
+            <span class="spec-chip">120V Split-Phase to 138kV Tie</span>
+          </div>
+
+          <div class="sol-table-wrap">
+            <table class="sol-spec-table">
+              <thead>
+                <tr>
+                  <th>System Architecture</th>
+                  <th>Capacity Band</th>
+                  <th>Battery Storage</th>
+                  <th>Outage Protection</th>
+                  <th>Typical Net Payback</th>
+                  <th>Inspect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Residential Rooftop</strong></td>
+                  <td class="tabular">5 – 24 kW</td>
+                  <td>Optional LFP</td>
+                  <td>With Hybrid Upgrade</td>
+                  <td><span class="sol-payback-chip">4.5 – 6.5 Years</span></td>
+                  <td><a href="solution-details.html?solution=residential" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Hybrid Solar + LFP</strong></td>
+                  <td class="tabular">10 – 500 kW</td>
+                  <td>15.4 – 1,200 kWh</td>
+                  <td>&lt;10 ms Sub-Cycle UPS</td>
+                  <td><span class="sol-payback-chip">4.8 – 6.8 Years</span></td>
+                  <td><a href="solution-details.html?solution=hybrid" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Commercial &amp; Carport</strong></td>
+                  <td class="tabular">50 kW – 1.5 MW</td>
+                  <td>Peak-Shaving BESS</td>
+                  <td>Critical Circuit Island</td>
+                  <td><span class="sol-payback-chip">3.2 – 4.8 Years</span></td>
+                  <td><a href="solution-details.html?solution=commercial" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Industrial High-Load</strong></td>
+                  <td class="tabular">500 kW – 15 MW</td>
+                  <td>1 – 20 MWh Container</td>
+                  <td>Genset Sync Microgrid</td>
+                  <td><span class="sol-payback-chip">2.8 – 4.2 Years</span></td>
+                  <td><a href="solution-details.html?solution=industrial" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Off-Grid Autonomous</strong></td>
+                  <td class="tabular">8 – 250 kW</td>
+                  <td>72–120 Hr Autonomy</td>
+                  <td>100% Grid Independent</td>
+                  <td><span class="sol-payback-chip">Line Avoided Day 1</span></td>
+                  <td><a href="solution-details.html?solution=offgrid" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Utility Solar &amp; Agrivoltaic</strong></td>
+                  <td class="tabular">2 – 100+ MW</td>
+                  <td>Grid-Forming BESS</td>
+                  <td>Substation Frequency</td>
+                  <td><span class="sol-payback-chip">4.0 – 5.5 Yrs PPA</span></td>
+                  <td><a href="solution-details.html?solution=utility" class="btn btn--outline btn--sm">View Specs</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 3. INTERACTIVE ENERGY ORCHESTRATION STUDIO (NEW SECTION 1/3) -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="sol-section-head" data-reveal>
+          <span class="eyebrow eyebrow--light">Live Microgrid Dispatch</span>
+          <h2 class="sol-section-title">Watch how SunGrid orchestrates solar, battery &amp; grid flow 24/7.</h2>
+          <p class="sol-section-sub">Toggle operating states below to see how intelligent inverters prioritize daytime harvest, evening rate arbitrage, and millisecond blackout islanding.</p>
+        </div>
+
+        <div class="sol-flow-shell" data-energy-stage data-reveal>
+          <div class="vector-stage__grid" aria-hidden="true"></div>
+          <div class="sol-flow-top">
+            <span class="live-pulse">Real-Time Bidirectional Routing</span>
+            <div class="sol-flow-modes" role="group" aria-label="Select microgrid dispatch mode">
+              <button type="button" class="vector-mode-btn is-active" data-flow-mode="solar">01 · Midday Solar Harvest</button>
+              <button type="button" class="vector-mode-btn" data-flow-mode="battery">02 · Peak Tariff Arbitrage</button>
+              <button type="button" class="vector-mode-btn" data-flow-mode="island">03 · Blackout Islanding</button>
+            </div>
+          </div>
+
+          <div class="sol-flow-grid">
+            <div class="sol-flow-diagram">
+              <svg viewBox="0 0 460 280" width="100%" role="img" aria-label="Interactive Solar Microgrid Energy Routing Diagram">
+                <!-- Connecting Flow Traces -->
+                <path d="M146 51 C180 51, 184 118, 194 118" stroke="#F2B84B" stroke-width="2.6" fill="none" class="anim-flow" data-path-pv/>
+                <path d="M146 229 C180 229, 184 162, 194 162" stroke="#B6D957" stroke-width="2.6" fill="none" class="anim-flow" data-path-bat/>
+                <path d="M266 118 C286 118, 290 51, 314 51" stroke="#9DB3A6" stroke-width="2.4" fill="none" class="anim-flow" data-path-grid/>
+                <path d="M266 162 C286 162, 290 229, 314 229" stroke="#B6D957" stroke-width="2.8" fill="none" class="anim-flow" data-path-home/>
+
+                <!-- PV Array Node -->
+                <rect x="16" y="22" width="130" height="58" rx="12" fill="rgba(248,250,245,0.06)" stroke="#F2B84B" stroke-width="1.5"/>
+                <text x="81" y="45" fill="#F2B84B" font-family="Manrope, sans-serif" font-size="11" font-weight="800" text-anchor="middle">PV SOLAR ARRAY</text>
+                <text x="81" y="64" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">N-Type TOPCon DC</text>
+
+                <!-- Battery Node -->
+                <rect x="16" y="200" width="130" height="58" rx="12" fill="rgba(248,250,245,0.06)" stroke="#B6D957" stroke-width="1.5"/>
+                <text x="81" y="223" fill="#B6D957" font-family="Manrope, sans-serif" font-size="11" font-weight="800" text-anchor="middle">LFP STORAGE BANK</text>
+                <text x="81" y="242" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Cobalt-Free VaultCell</text>
+
+                <!-- Core Hub -->
+                <circle cx="230" cy="140" r="54" fill="none" stroke="rgba(182,217,87,0.22)" stroke-width="1.4" stroke-dasharray="6 5" class="anim-spin-slow"/>
+                <rect x="176" y="106" width="108" height="68" rx="14" fill="#10382A" stroke="#B6D957" stroke-width="2"/>
+                <text x="230" y="135" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">SUNGRID HUB</text>
+                <text x="230" y="155" fill="#B6D957" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">&lt;10 ms UPS Sync</text>
+
+                <!-- Grid Node -->
+                <rect x="314" y="22" width="130" height="58" rx="12" fill="rgba(248,250,245,0.06)" stroke="#9DB3A6" stroke-width="1.5"/>
+                <text x="379" y="45" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="11" font-weight="800" text-anchor="middle">UTILITY GRID</text>
+                <text x="379" y="64" fill="#AFC3B6" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Net-Meter / Zero Export</text>
+
+                <!-- Site Loads Node -->
+                <rect x="314" y="200" width="130" height="58" rx="12" fill="rgba(248,250,245,0.06)" stroke="#B6D957" stroke-width="1.5"/>
+                <text x="379" y="223" fill="#B6D957" font-family="Manrope, sans-serif" font-size="11" font-weight="800" text-anchor="middle">SITE &amp; EV LOADS</text>
+                <text x="379" y="242" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Critical Sub-Panel</text>
+              </svg>
+            </div>
+
+            <div class="sol-flow-panel">
+              <div class="sol-flow-caption" data-flow-caption>
+                Midday Peak Harvest: N-Type rooftop panels supply live home demand, top up VaultCell storage, and export clean surplus to the grid.
+              </div>
+
+              <div class="sol-flow-kpis">
+                <div class="sol-flow-kpi">
+                  <span class="sol-flow-kpi__lbl">PV Array Harvest</span>
+                  <strong class="sol-flow-kpi__val tabular" data-kpi-pv>14.2 kW Harvesting</strong>
+                </div>
+                <div class="sol-flow-kpi">
+                  <span class="sol-flow-kpi__lbl">LFP Storage Flow</span>
+                  <strong class="sol-flow-kpi__val tabular" data-kpi-bat>+6.4 kW Charging</strong>
+                </div>
+                <div class="sol-flow-kpi">
+                  <span class="sol-flow-kpi__lbl">Site &amp; EV Demand</span>
+                  <strong class="sol-flow-kpi__val tabular" data-kpi-home>4.1 kW Active Load</strong>
+                </div>
+                <div class="sol-flow-kpi">
+                  <span class="sol-flow-kpi__lbl">Utility Interface</span>
+                  <strong class="sol-flow-kpi__val tabular" data-kpi-grid>+3.7 kW Exporting</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GRID PERFORMANCE & TURNKEY WORKFLOW (NEW SECTION 2/3) -->
     <section class="section">
       <div class="container">
-        <div class="cta-banner" data-reveal>
-          <div>
+        <div class="sol-section-head" data-reveal>
+          <span class="eyebrow">Field Performance</span>
+          <h2 class="sol-section-title">Proven fleet uptime &amp; rapid engineering execution.</h2>
+          <p class="sol-section-sub">Backed by real-time operational telemetry across 420+ MW of commissioned installations and an ISO-standardized engineering handoff.</p>
+        </div>
+
+        <div class="sol-kpi-grid">
+          <div class="sol-kpi-card" data-reveal="zoom" data-tilt-card>
+            <div class="sol-kpi-card__top">
+              <span class="sol-kpi-card__tag">Fleet Scale</span>
+              <span class="sol-kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            </div>
+            <span class="sol-kpi-card__val tabular" data-count-to="420" data-suffix="+ MW">420+ MW</span>
+            <span class="sol-kpi-card__lbl">Operational Clean Capacity</span>
+            <span class="sol-kpi-card__desc">Active across villas, logistics depots, and utility solar parks.</span>
+            <span class="sol-kpi-bar"><span class="sol-kpi-bar__fill" style="--sol-pct:94%;"></span></span>
+          </div>
+
+          <div class="sol-kpi-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="sol-kpi-card__top">
+              <span class="sol-kpi-card__tag">Grid SLA</span>
+              <span class="sol-kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            </div>
+            <span class="sol-kpi-card__val tabular" data-count-to="99.4" data-decimals="1" data-suffix="%">99.4%</span>
+            <span class="sol-kpi-card__lbl">Fleet Telemetry Availability</span>
+            <span class="sol-kpi-card__desc">Monitored continuously by 24/7 NOC reliability engineers.</span>
+            <span class="sol-kpi-bar"><span class="sol-kpi-bar__fill" style="--sol-pct:98%;"></span></span>
+          </div>
+
+          <div class="sol-kpi-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="sol-kpi-card__top">
+              <span class="sol-kpi-card__tag">Tracking Boost</span>
+              <span class="sol-kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg></span>
+            </div>
+            <span class="sol-kpi-card__val tabular" data-count-to="24" data-prefix="+" data-suffix="%">+24%</span>
+            <span class="sol-kpi-card__lbl">Bifacial &amp; Tracker Gain</span>
+            <span class="sol-kpi-card__desc">Combined rear albedo capture and astronomical single-axis tracking.</span>
+            <span class="sol-kpi-bar"><span class="sol-kpi-bar__fill" style="--sol-pct:84%;"></span></span>
+          </div>
+
+          <div class="sol-kpi-card" data-reveal="zoom" data-delay="3" data-tilt-card>
+            <div class="sol-kpi-card__top">
+              <span class="sol-kpi-card__tag">Yield Guarantee</span>
+              <span class="sol-kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            </div>
+            <span class="sol-kpi-card__val tabular" data-count-to="30" data-suffix=" Yrs">30 Yrs</span>
+            <span class="sol-kpi-card__lbl">Linear Power Contract</span>
+            <span class="sol-kpi-card__desc">Zero-LID wafers engineered for 87.4% output into decade three.</span>
+            <span class="sol-kpi-bar"><span class="sol-kpi-bar__fill" style="--sol-pct:92%;"></span></span>
+          </div>
+        </div>
+
+        <div class="sol-steps-strip">
+          <article class="sol-step-card" data-reveal="zoom">
+            <span class="sol-step-card__num">Phase 01 · 48 Hours</span>
+            <h3>LiDAR Roof &amp; Interval Load Audit</h3>
+            <p>Digital irradiance mapping, main panel capacity sizing, and conservative shade-adjusted kWh modeling before quoting.</p>
+          </article>
+          <article class="sol-step-card" data-reveal="zoom" data-delay="1">
+            <span class="sol-step-card__num">Phase 02 · Engineering</span>
+            <h3>PE Stamp &amp; Utility Permitting</h3>
+            <p>Full structural calculations, single-line diagrams, HOA submittals, and interconnection applications handled end-to-end.</p>
+          </article>
+          <article class="sol-step-card" data-reveal="zoom" data-delay="2">
+            <span class="sol-step-card__num">Phase 03 · Turnkey Sync</span>
+            <h3>Commissioning &amp; Live SCADA Handover</h3>
+            <p>Clean concealed-conduit installation by NABCEP technicians followed by Permission to Operate and telemetry activation.</p>
+          </article>
+        </div>
+
+        <div class="h1-section-cta" data-reveal>
+          <a href="installation-process.html" class="btn btn--outline">
+            Explore Full 8-Step Installation Workflow
+            <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINANCING & OWNERSHIP PATHWAYS (NEW SECTION 3/3) -->
+    <section class="section section--sage">
+      <div class="container">
+        <div class="sol-section-head" data-reveal>
+          <span class="eyebrow">Capital &amp; Incentives</span>
+          <h2 class="sol-section-title">Flexible ownership structures to maximize net ROI.</h2>
+          <p class="sol-section-sub">Whether funding residential equity, capturing accelerated commercial depreciation, or locking fixed per-kWh PPA rates, we tailor financing to your capital goals.</p>
+        </div>
+
+        <div class="sol-finance-grid">
+          <article class="sol-finance-card" data-reveal="zoom" data-tilt-card>
+            <div class="sol-finance-card__top">
+              <span class="badge">01 · Direct CapEx</span>
+              <span class="sol-finance-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            </div>
+            <h3>Turnkey Purchase &amp; Property Equity</h3>
+            <p>Capture the fastest possible net payback (4.5–6.5 years typical) with direct ownership, full Federal/Regional clean-energy credits, and zero ongoing lease fees.</p>
+            <div class="sol-finance-card__foot">
+              <span>Benefit</span>
+              <span>Highest Lifetime IRR</span>
+            </div>
+          </article>
+
+          <article class="sol-finance-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="sol-finance-card__top">
+              <span class="badge badge--gold">02 · Tax + MACRS</span>
+              <span class="sol-finance-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            </div>
+            <h3>Commercial Accelerated Depreciation</h3>
+            <p>Enterprise facilities pair clean energy investment credits with MACRS depreciation schedules and peak-demand shaving to recover up to 65% of capital outlays early.</p>
+            <div class="sol-finance-card__foot">
+              <span>Target</span>
+              <span>3.2–4.8 Yr Corporate Payback</span>
+            </div>
+          </article>
+
+          <article class="sol-finance-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="sol-finance-card__top">
+              <span class="badge">03 · Zero-CapEx PPA</span>
+              <span class="sol-finance-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+            </div>
+            <h3>Predictable Clean Power Agreements</h3>
+            <p>Industrial campuses and utilities lock below-tariff kWh rates across 15–25 year Power Purchase Agreements with zero upfront hardware expenditure or O&amp;M risk.</p>
+            <div class="sol-finance-card__foot">
+              <span>Coverage</span>
+              <span>Fixed kWh Rate · Zero CapEx</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ARCHITECTURAL SITE ENGINEERING CTA -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="sol-cta-shell" data-reveal>
+          <canvas class="solar-canvas" aria-hidden="true"></canvas>
+          <div class="sol-cta-inner">
             <span class="eyebrow eyebrow--light">Custom Engineering</span>
             <h2>Unsure which architecture fits your site?</h2>
-            <p>Speak with a NABCEP-certified SunGrid engineer or run your monthly utility bill through our live solar sizing calculator.</p>
+            <p>Speak directly with a NABCEP-certified SunGrid solutions architect or simulate your monthly electric bill through our interactive clean-energy sizing calculator.</p>
+            <div class="sol-cta-actions">
+              <a href="request-quote.html" class="btn btn--lime btn--lg">
+                Request Site Assessment
+                <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="energy-calculator.html" class="btn btn--outline-light btn--lg">Open Energy Calculator</a>
+              <a href="pricing.html" class="btn btn--outline-light btn--lg">Compare Turnkey Pricing</a>
+            </div>
           </div>
-          <div class="hero-cta-row">
-            <a href="request-quote.html" class="btn btn--lime btn--lg">Request Site Assessment</a>
-            <a href="energy-calculator.html" class="btn btn--outline-light btn--lg">Open Energy Calculator</a>
+
+          <div class="sol-cta-metrics">
+            <div class="sol-cta-metric">
+              <span class="sol-cta-metric__val">PE-Stamped Design</span>
+              <span class="sol-cta-metric__lbl">Structural &amp; electrical packets included</span>
+            </div>
+            <div class="sol-cta-metric">
+              <span class="sol-cta-metric__val">30-Yr Performance SLA</span>
+              <span class="sol-cta-metric__lbl">Conservative yield backed in writing</span>
+            </div>
+            <div class="sol-cta-metric">
+              <span class="sol-cta-metric__val">6 Sector Blueprints</span>
+              <span class="sol-cta-metric__lbl">Residential, Commercial, Hybrid &amp; Utility</span>
+            </div>
           </div>
         </div>
       </div>

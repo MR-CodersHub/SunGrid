@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card, .pr-eco-node, .pr-bench-card, .pr-tier-card, .pr-assurance-card, .pd-qa-hero-card, .pd-qa-item');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card, .pr-eco-node, .pr-bench-card, .pr-tier-card, .pr-assurance-card, .pd-qa-hero-card, .pd-qa-item, .sol-kpi-card, .sol-step-card, .sol-finance-card, .sol-flow-kpi, .sd-ready-dossier, .sd-ready-item, .sd-phase-card');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
