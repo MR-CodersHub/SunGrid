@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -420,6 +420,7 @@
         dotsWrap.innerHTML = '';
         slides.forEach((_, i) => {
           const dot = document.createElement('button');
+          dot.type = 'button';
           dot.className = `slider-dot ${i === 0 ? 'is-active' : ''}`;
           dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
           dot.addEventListener('click', () => goTo(i));
@@ -428,15 +429,19 @@
       }
 
       function render() {
-        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
-        const offset = isRtl ? idx * 100 : -idx * 100;
-        track.style.transform = `translateX(${offset}%)`;
+        slides.forEach((slide, i) => {
+          const active = i === idx;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
         if (dotsWrap) {
           dotsWrap.querySelectorAll('.slider-dot').forEach((d, i) => {
             d.classList.toggle('is-active', i === idx);
           });
         }
       }
+
+      render();
 
       function goTo(newIdx) {
         idx = (newIdx + slides.length) % slides.length;
