@@ -193,31 +193,243 @@
       </div>
     </section>
 
+    <!-- 1. CASE STUDY PORTFOLIO & INTERACTIVE CATALOG -->
     <section class="section">
       <div class="container">
-        <div class="stats-band" style="margin-block-end:2.5rem;" data-reveal>
-          <div class="stat-item"><span class="stat-item__value tabular" data-count-to="420" data-suffix="+ MW">420+ MW</span><span class="stat-item__label">Commissioned Capacity</span></div>
-          <div class="stat-item"><span class="stat-item__value tabular" data-count-to="684" data-suffix=" GWh">684 GWh</span><span class="stat-item__label">Cumulative Clean Harvest</span></div>
-          <div class="stat-item"><span class="stat-item__value tabular" data-count-to="36" data-suffix="">36</span><span class="stat-item__label">Regional Grids Interconnected</span></div>
-          <div class="stat-item"><span class="stat-item__value tabular" data-count-to="99.4" data-decimals="1" data-suffix="%">99.4%</span><span class="stat-item__label">Fleet Availability SLA</span></div>
+        <div class="pj-section-head" data-reveal>
+          <span class="eyebrow">Case Study Portfolio</span>
+          <h2 class="pj-section-title">Explore six landmark solar &amp; storage commissions.</h2>
+          <p class="pj-section-sub">Filter commissioned deployments across coastal villas, biotech campuses, automated desert logistics hubs, and elevated agrivoltaic farms.</p>
         </div>
 
-        <div class="filter-bar">
-          <div class="filter-pills" id="projects-filters" role="group" aria-label="Filter projects by sector">
-            <button type="button" class="filter-pill is-active" data-filter="All">All Projects</button>
-            <button type="button" class="filter-pill" data-filter="Residential">Residential</button>
-            <button type="button" class="filter-pill" data-filter="Commercial">Commercial</button>
-            <button type="button" class="filter-pill" data-filter="Industrial">Industrial</button>
-            <button type="button" class="filter-pill" data-filter="Utility Scale">Utility Scale</button>
-          </div>
-          <div class="search-input-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <label for="projects-search" class="sr-only">Search projects</label>
-            <input type="search" id="projects-search" placeholder="Search city, kW, title...">
+        <div class="pj-toolbar" data-reveal>
+          <div class="filter-bar">
+            <div class="filter-pills" id="projects-filters" role="group" aria-label="Filter projects by sector">
+              <button type="button" class="filter-pill is-active" data-filter="All">All Projects</button>
+              <button type="button" class="filter-pill" data-filter="Residential">Residential</button>
+              <button type="button" class="filter-pill" data-filter="Commercial">Commercial</button>
+              <button type="button" class="filter-pill" data-filter="Industrial">Industrial</button>
+              <button type="button" class="filter-pill" data-filter="Utility Scale">Utility Scale</button>
+            </div>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <label for="projects-search" class="sr-only">Search projects</label>
+              <input type="search" id="projects-search" placeholder="Search city, kW, title...">
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-3" id="projects-grid"></div>
+        <div class="grid grid-3 pj-catalog-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. FLAGSHIP PRODUCTION SPOTLIGHT & MONTHLY HARVEST (NEW SECTION 1/4) -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="pj-section-head" data-reveal>
+          <span class="eyebrow">Verified Production Logs</span>
+          <h2 class="pj-section-title">Inspect real-world generation curves across climates.</h2>
+          <p class="pj-section-sub">Switch between flagship commissions below to examine capacity sizing, field engineering execution, and 12-month metered solar output.</p>
+        </div>
+
+        <div class="pj-spot-shell" data-pj-spotlight data-reveal>
+          <div class="vector-stage__grid" aria-hidden="true"></div>
+          <div class="pj-spot-top">
+            <span class="live-pulse">Interactive Telemetry Case Explorer</span>
+            <div class="pj-spot-tabs" role="group" aria-label="Select flagship commission telemetry">
+              <button type="button" class="vector-mode-btn is-active" data-pj-select="coastal-horizon-villa" aria-pressed="true">01 · Coastal Villa</button>
+              <button type="button" class="vector-mode-btn" data-pj-select="verde-tech-campus" aria-pressed="false">02 · BioTech Campus</button>
+              <button type="button" class="vector-mode-btn" data-pj-select="solaris-logistics-hub" aria-pressed="false">03 · Phoenix Hub</button>
+              <button type="button" class="vector-mode-btn" data-pj-select="meadowbrook-agrivoltaic" aria-pressed="false">04 · Utility Agrivoltaics</button>
+            </div>
+          </div>
+
+          <div class="pj-spot-grid">
+            <div class="pj-spot-copy">
+              <span class="badge badge--dark" data-pj-badge>Residential · Q3 2026</span>
+              <h3 data-pj-title>Coastal Horizon Zero-Energy Villa</h3>
+              <p data-pj-desc>Deployed 42 ApexSlate 440W zero-busbar modules using marine 316 stainless hardware, concealed attic conduit, and 30.8 kWh coastal-rated LFP storage.</p>
+
+              <div class="pj-spot-kpis">
+                <div class="pj-spot-kpi">
+                  <span>Capacity</span>
+                  <strong class="tabular" data-pj-cap>18.6 kW + 30.8 kWh</strong>
+                </div>
+                <div class="pj-spot-kpi">
+                  <span>Annual Output</span>
+                  <strong class="tabular" data-pj-gen>29.4 MWh / yr</strong>
+                </div>
+                <div class="pj-spot-kpi">
+                  <span>Carbon Displaced</span>
+                  <strong class="tabular" data-pj-co2>20.8 Metric Tons / yr</strong>
+                </div>
+              </div>
+
+              <div style="margin-block-start:0.5rem;">
+                <a href="project-details.html?project=coastal-horizon-villa" class="btn btn--lime" data-pj-link>
+                  Inspect Full Case Study
+                  <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="pj-chart-card">
+              <div class="pj-chart-head">
+                <div>
+                  <span style="display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-inverse-muted);">12-Month Metered Solar Harvest (MWh)</span>
+                  <strong class="text-lime" data-pj-location style="font-family:var(--font-heading);font-size:1rem;">Monterey Peninsula, CA</strong>
+                </div>
+                <span class="badge badge--dark">SCADA Logged</span>
+              </div>
+              <div class="pj-bars" data-pj-bars aria-label="Monthly generation distribution"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLIMATE & SITE RESILIENCE ENGINEERING (NEW SECTION 2/4) -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="pj-section-head" data-reveal>
+          <span class="eyebrow eyebrow--light">Site Engineering</span>
+          <h2 class="pj-section-title">Proven against coastal salt mist, desert heat &amp; alpine snow.</h2>
+          <p class="pj-section-sub">Each installation adapts racking geometry, wafer temperature tolerance, and thermal battery controls to regional climate extremes.</p>
+        </div>
+
+        <div class="pj-climate-grid">
+          <article class="pj-climate-card" data-reveal="zoom" data-tilt-card>
+            <div class="pj-climate-card__top">
+              <span class="badge badge--dark">Coastal Zone</span>
+              <span class="pj-climate-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            </div>
+            <h3>Marine Salt-Mist Defense</h3>
+            <p>316 stainless coastal hardware paired with PID-immune N-Type dual glass resists ocean spray and 165 mph coastal uplift along Monterey Cliffs.</p>
+            <div class="pj-climate-foot">Monterey · 165 mph Spec</div>
+          </article>
+
+          <article class="pj-climate-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="pj-climate-card__top">
+              <span class="badge badge--dark">Desert Arid</span>
+              <span class="pj-climate-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg></span>
+            </div>
+            <h3>48°C Rooftop Thermal Spec</h3>
+            <p>Ultra-low -0.29%/°C N-Type temperature coefficient prevents midday voltage sag across 3.4 MW desert cold-storage warehouse spans.</p>
+            <div class="pj-climate-foot">Phoenix · 2.5 MWh BESS</div>
+          </article>
+
+          <article class="pj-climate-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="pj-climate-card__top">
+              <span class="badge badge--dark">High Alpine</span>
+              <span class="pj-climate-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/></svg></span>
+            </div>
+            <h3>85 psf Snow Shed &amp; Albedo</h3>
+            <p>Steep 45° bifacial frames shed heavy Cascade winter snowpack while capturing rear snow reflection and feeding -20°C self-heating LFP banks.</p>
+            <div class="pj-climate-foot">Bend, OR · Off-Grid Vault</div>
+          </article>
+
+          <article class="pj-climate-card" data-reveal="zoom" data-delay="3" data-tilt-card>
+            <div class="pj-climate-card__top">
+              <span class="badge badge--dark">Northern EU</span>
+              <span class="pj-climate-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 11h18"/><path d="M9 4v14"/><path d="M15 4v14"/></svg></span>
+            </div>
+            <h3>East-West Diffuse Harvest</h3>
+            <p>Low-profile 12° east-west layout doubles rooftop packing density in Bavaria, flattening morning-to-evening factory CNC self-consumption.</p>
+            <div class="pj-climate-foot">Bavaria · 74% Self-Supply</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ESG & PLANETARY STEWARDSHIP IMPACT (NEW SECTION 3/4) -->
+    <section class="section">
+      <div class="container">
+        <div class="pj-section-head" data-reveal>
+          <span class="eyebrow">Planetary Stewardship</span>
+          <h2 class="pj-section-title">Audited carbon displacement &amp; circular land use.</h2>
+          <p class="pj-section-sub">Verified meter telemetry across our flagship deployments shows clean kilowatt generation strengthening ecosystems and agricultural lands.</p>
+        </div>
+
+        <div class="pj-impact-grid">
+          <article class="pj-impact-card" data-reveal="zoom" data-tilt-card>
+            <div class="pj-impact-card__top">
+              <span class="badge">01 · Scope 2 Reduction</span>
+              <span class="pj-impact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></span>
+            </div>
+            <span class="pj-impact-card__val tabular" data-count-to="36389" data-suffix="+ t/yr">36,389+ t/yr</span>
+            <h3>Verified Carbon Offset Logs</h3>
+            <p>Annual metric tons of grid CO2 displaced across our six flagship deployments alone—audited directly via revenue-grade SCADA export meters.</p>
+            <div class="pj-impact-card__foot">
+              <span>Verification</span>
+              <span>ISO 14040 Telemetry</span>
+            </div>
+          </article>
+
+          <article class="pj-impact-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="pj-impact-card__top">
+              <span class="badge badge--gold">02 · Agrivoltaics</span>
+              <span class="pj-impact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-9"/><path d="M12 13C12 7 7 4 4 4c0 6 3 9 8 9z"/><path d="M12 13c0-6 5-9 8-9 0 6-3 9-8 9z"/></svg></span>
+            </div>
+            <span class="pj-impact-card__val tabular" data-count-to="28" data-prefix="+" data-suffix="%">+28%</span>
+            <h3>Crop Soil Moisture Retention</h3>
+            <p>Elevated 3.1m trackers at Meadowbrook Solar Park shield crops from midday heat stress while delivering 37.8 GWh of clean electricity per year.</p>
+            <div class="pj-impact-card__foot">
+              <span>Co-Location</span>
+              <span>Dual-Use Pollinator Land</span>
+            </div>
+          </article>
+
+          <article class="pj-impact-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="pj-impact-card__top">
+              <span class="badge">03 · Material Safety</span>
+              <span class="pj-impact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+            </div>
+            <span class="pj-impact-card__val tabular" data-count-to="98.5" data-decimals="1" data-suffix="%">98.5%</span>
+            <h3>Closed-Loop Hardware Recovery</h3>
+            <p>Zero-cobalt LiFePO4 battery cells and lead-free glass-aluminum frames are built for regional end-of-service material reclamation.</p>
+            <div class="pj-impact-card__foot">
+              <span>Stewardship</span>
+              <span>Cobalt-Free LFP Fleet</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMMISSION YOUR SITE CTA (NEW SECTION 4/4) -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="pj-cta-shell" data-reveal>
+          <canvas class="solar-canvas" aria-hidden="true"></canvas>
+          <div class="pj-cta-inner">
+            <span class="eyebrow eyebrow--light">Commission Your Property</span>
+            <h2>Ready to engineer your next clean-energy landmark?</h2>
+            <p>Partner with SunGrid’s licensed architects and NABCEP commissioning teams to bring architectural solar, microgrid storage, and audited ROI to your site.</p>
+            <div class="pj-cta-actions">
+              <a href="request-quote.html" class="btn btn--lime btn--lg">
+                Request Engineering Assessment
+                <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="energy-calculator.html" class="btn btn--outline-light btn--lg">Estimate Project ROI</a>
+              <a href="installation-process.html" class="btn btn--outline-light btn--lg">View 8-Step Process</a>
+            </div>
+          </div>
+
+          <div class="pj-cta-metrics">
+            <div class="pj-cta-metric">
+              <span class="pj-cta-metric__val">PE Stamped Plans</span>
+              <span class="pj-cta-metric__lbl">Structural &amp; electrical packages handled</span>
+            </div>
+            <div class="pj-cta-metric">
+              <span class="pj-cta-metric__val">30-Yr Yield Contract</span>
+              <span class="pj-cta-metric__lbl">Conservative telemetry backed in writing</span>
+            </div>
+            <div class="pj-cta-metric">
+              <span class="pj-cta-metric__val">Turnkey Execution</span>
+              <span class="pj-cta-metric__lbl">LiDAR survey to utility PTO handover</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card, .pr-eco-node, .pr-bench-card, .pr-tier-card, .pr-assurance-card, .pd-qa-hero-card, .pd-qa-item, .sol-kpi-card, .sol-step-card, .sol-finance-card, .sol-flow-kpi, .sd-ready-dossier, .sd-ready-item, .sd-phase-card, .ec-wealth-step, .ec-zone-card, .ec-econ-card, .ec-metric-box');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card, .pr-eco-node, .pr-bench-card, .pr-tier-card, .pr-assurance-card, .pd-qa-hero-card, .pd-qa-item, .sol-kpi-card, .sol-step-card, .sol-finance-card, .sol-flow-kpi, .sd-ready-dossier, .sd-ready-item, .sd-phase-card, .ec-wealth-step, .ec-zone-card, .ec-econ-card, .ec-metric-box, .pj-climate-card, .pj-impact-card, .pj-spot-kpi, .pjd-dossier-panel, .pjd-brief-strip, .pjd-kpi-card, .pjd-challenge-card, .pjd-execution-card');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -887,6 +887,60 @@
     });
   }
 
+  function initProjectsSpotlight() {
+    document.querySelectorAll('[data-pj-spotlight]').forEach((stage) => {
+      if (!window.SunGridData || !window.SunGridData.projects) return;
+      const projects = window.SunGridData.projects;
+      const buttons = stage.querySelectorAll('[data-pj-select]');
+      const badgeEl = stage.querySelector('[data-pj-badge]');
+      const titleEl = stage.querySelector('[data-pj-title]');
+      const descEl = stage.querySelector('[data-pj-desc]');
+      const capEl = stage.querySelector('[data-pj-cap]');
+      const genEl = stage.querySelector('[data-pj-gen]');
+      const co2El = stage.querySelector('[data-pj-co2]');
+      const locEl = stage.querySelector('[data-pj-location]');
+      const linkEl = stage.querySelector('[data-pj-link]');
+      const barsEl = stage.querySelector('[data-pj-bars]');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function selectProject(id) {
+        const proj = projects.find((p) => p.id === id) || projects[0];
+        if (!proj) return;
+        buttons.forEach((b) => {
+          const active = b.getAttribute('data-pj-select') === proj.id;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (badgeEl) badgeEl.textContent = `${proj.category} · ${proj.completion}`;
+        if (titleEl) titleEl.textContent = proj.title;
+        if (descEl) descEl.textContent = proj.implementation || proj.summary;
+        if (capEl) capEl.textContent = proj.capacity;
+        if (genEl) genEl.textContent = proj.annualGen;
+        if (co2El) co2El.textContent = proj.co2Offset;
+        if (locEl) locEl.textContent = proj.location;
+        if (linkEl) linkEl.href = `project-details.html?project=${encodeURIComponent(proj.id)}`;
+        if (barsEl && proj.monthlyMWh) {
+          const maxVal = Math.max(...proj.monthlyMWh, 1);
+          barsEl.innerHTML = proj.monthlyMWh
+            .map((val, i) => {
+              const pct = Math.max(14, Math.round((val / maxVal) * 100));
+              return `
+                <div class="pj-bar-col" title="${months[i]}: ${val.toLocaleString()} MWh">
+                  <span class="pj-bar-fill" style="height:${pct}%;"></span>
+                  <span class="pj-bar-lbl">${months[i]}</span>
+                </div>`;
+            })
+            .join('');
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => selectProject(btn.getAttribute('data-pj-select')));
+      });
+      selectProject('coastal-horizon-villa');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPreferences();
     initNavigation();
@@ -900,6 +954,7 @@
     initAboutLifecycle();
     initAboutTimeline();
     initProductsEcosystem();
+    initProjectsSpotlight();
     initEnergyFlowStage();
     initScrollReveal();
     initCounters();
