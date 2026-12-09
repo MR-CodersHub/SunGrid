@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sgBg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E684E"/>
+      <stop offset="50%" stop-color="#133D2E"/>
+      <stop offset="100%" stop-color="#0B1617"/>
+    </linearGradient>
+    <radialGradient id="sgHalo" cx="32" cy="34" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2B84B" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#B6D957" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0B1617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sgRim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B6D957" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#F2B84B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#B6D957" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="sgSun" x1="32" y1="21" x2="32" y2="34.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEBA8"/>
+      <stop offset="55%" stop-color="#F5C156"/>
+      <stop offset="100%" stop-color="#E69D24"/>
+    </linearGradient>
+    <linearGradient id="sgGlass" x1="16" y1="38" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#184C3A"/>
+      <stop offset="50%" stop-color="#102C28"/>
+      <stop offset="100%" stop-color="#0B191A"/>
+    </linearGradient>
+    <linearGradient id="sgGrid" x1="10" y1="36" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D2EE7E"/>
+      <stop offset="100%" stop-color="#9AC93E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sgBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sgHalo)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#sgRim)" stroke-width="1.6"/>
+
+  <!-- Tapered Sunburst Rays -->
+  <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FAD06C"/>
+  <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
+  <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
+  <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
+  <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+
+  <!-- Luminous Rising Sun Orb -->
+  <path d="M21 34A11 11 0 0 1 43 34Z" fill="url(#sgSun)"/>
+
+  <!-- Horizon Beam -->
+  <path d="M10.5 35.6H53.5" stroke="url(#sgGrid)" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Sleek Perspective Photovoltaic Solar Grid -->
+  <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="url(#sgGlass)" stroke="url(#sgGrid)" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M13 45H51" stroke="#B6D957" stroke-width="1.6" stroke-opacity="0.72"/>
+  <path d="M26.2 38.6L23.8 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+  <path d="M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+</svg>

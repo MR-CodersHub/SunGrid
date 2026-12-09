@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SunGrid — Renewable Energy &amp; Solar Technology</title>
+  <meta name="description" content="SunGrid engineers luxury architectural solar systems, high-efficiency N-Type panels, and modular LFP battery storage for homes, enterprises, and utility campuses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('sungrid_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var d = localStorage.getItem('sungrid_dir') === 'rtl' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('dir', d);
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SunGrid Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <g class="brand__rays">
+              <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
+              <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
+              <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
+              <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
+              <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+            </g>
+            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
+            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
+            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
+            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="brand__wordmark">
+          <span class="brand__name">Sun<span class="brand__accent">Grid</span></span>
+          <span class="brand__tag">Solar Energy</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home-2.html" class="nav-link">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="solution-details.html" class="nav-link">Services</a>
+
+        <div class="nav-item">
+          <a href="solutions.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+            Solar Solutions
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="energy-calculator.html" class="nav-dropdown__link">
+              <span class="nav-dropdown__title">Energy Calculator</span>
+              <span class="nav-dropdown__desc">Estimate kW sizing, savings &amp; payback</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+            Projects
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="installation-process.html" class="nav-dropdown__link">
+              <span class="nav-dropdown__title">Installation Process</span>
+              <span class="nav-dropdown__desc">8-step survey, design &amp; commissioning</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-control icon-circle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        </button>
+
+        <button type="button" class="icon-control icon-circle" data-dir-toggle aria-label="Toggle text direction" title="Toggle RTL / LTR" aria-pressed="false">
+          <span data-dir-label>RTL</span>
+        </button>
+
+        <div class="nav-item">
+          <button type="button" class="icon-control icon-circle" aria-label="Profile menu" title="Profile" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path></svg>
+          </button>
+          <div class="nav-dropdown nav-dropdown--end">
+            <a href="login.html" class="nav-dropdown__link">
+              <span class="nav-dropdown__title">Login</span>
+            </a>
+            <a href="signup.html" class="nav-dropdown__link">
+              <span class="nav-dropdown__title">Sign Up</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="request-quote.html" class="btn btn--primary btn--sm header-cta">Request Quote</a>
+
+        <button type="button" class="mobile-menu-toggle" data-mobile-open aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__head">
+      <a href="index.html" class="brand" aria-label="SunGrid Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <g class="brand__rays">
+              <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
+              <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
+              <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
+              <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
+              <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+            </g>
+            <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
+            <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
+            <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
+            <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="brand__wordmark">
+          <span class="brand__name">Sun<span class="brand__accent">Grid</span></span>
+          <span class="brand__tag">Solar Energy</span>
+        </span>
+      </a>
+      <button type="button" class="icon-control icon-circle" data-mobile-close aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-group is-open">
+      <button type="button" class="mobile-nav-trigger" aria-expanded="true">Explore SunGrid <span>+</span></button>
+      <div class="mobile-nav-sub">
+        <a href="index.html">Home</a>
+        <a href="home-2.html">Home 2</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="solution-details.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <button type="button" class="mobile-nav-trigger" aria-expanded="false">Solar Solutions <span>+</span></button>
+      <div class="mobile-nav-sub">
+        <a href="solutions.html">Solar Solutions</a>
+        <a href="energy-calculator.html">Energy Calculator</a>
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <button type="button" class="mobile-nav-trigger" aria-expanded="false">Projects <span>+</span></button>
+      <div class="mobile-nav-sub">
+        <a href="projects.html">Projects</a>
+        <a href="installation-process.html">Installation Process</a>
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <button type="button" class="mobile-nav-trigger" aria-expanded="false">Account <span>+</span></button>
+      <div class="mobile-nav-sub">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer__footer">
+      <a href="request-quote.html" class="btn btn--primary btn--block">Request Quote</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-editorial">
+      <div class="hero-editorial__bg">
+        <img src="assets/images/hero-home1.webp" alt="Modern luxury timber and glass residence integrated with sleek all-black SunGrid solar panels at golden hour" width="1600" height="900">
+      </div>
+      <canvas class="solar-canvas" aria-hidden="true"></canvas>
+      <!-- Animated Solar Azimuth Vector Orbit -->
+      <svg class="hero-orbit-vector" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <circle cx="250" cy="250" r="220" stroke="#B6D957" stroke-width="1" stroke-dasharray="8 10" class="anim-spin-slow"/>
+        <circle cx="250" cy="250" r="165" stroke="#F2B84B" stroke-width="1.2" stroke-dasharray="4 12" class="anim-spin-reverse"/>
+        <circle cx="250" cy="250" r="110" stroke="#DCE8D8" stroke-width="0.8" opacity="0.45"/>
+        <circle cx="250" cy="30" r="6" fill="#B6D957" class="anim-pulse-glow"/>
+        <circle cx="415" cy="250" r="5" fill="#F2B84B" class="anim-pulse-glow"/>
+        <path d="M250 10V490M10 250H490" stroke="#DCE8D8" stroke-width="0.6" stroke-dasharray="3 9" opacity="0.35"/>
+      </svg>
+      <div class="container hero-editorial__content">
+        <div>
+          <span class="eyebrow eyebrow--light">Next-Generation Solar Architecture</span>
+          <h1>Clean Energy, Engineered for Architectural Permanence.</h1>
+          <p class="hero-editorial__lead">
+            SunGrid integrates 22.8%-efficiency N-Type photovoltaic roofs, intelligent hybrid inverters, and cobalt-free LFP battery storage into seamless, self-reliant power systems.
+          </p>
+          <div class="hero-cta-row">
+            <a href="energy-calculator.html" class="btn btn--lime btn--lg">
+              Estimate Your Savings
+              <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="solutions.html" class="btn btn--outline-light btn--lg">Explore Solar Solutions</a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-card tilt-card anim-float" data-tilt-card aria-label="SunGrid Fleet Benchmark">
+          <div class="telemetry-pill-row">
+            <span class="live-pulse">Active Grid Telemetry</span>
+            <span class="badge badge--dark tabular">99.4% Uptime</span>
+          </div>
+          <p style="font-size:0.88rem;color:var(--text-inverse-muted);">
+            Verified output across 18,400+ residential, commercial, and microgrid deployments worldwide.
+          </p>
+          <div class="hero-waveform-row">
+            <div>
+              <span style="display:block;font-size:0.72rem;color:var(--text-inverse-muted);">Live Benchmark Node</span>
+              <strong id="hero-live-kw" class="tabular text-lime" style="font-family:var(--font-heading);font-size:1.15rem;">14.2 kW</strong>
+            </div>
+            <svg width="110" height="28" viewBox="0 0 110 28" fill="none" aria-hidden="true">
+              <path d="M2 22 C 18 22, 24 6, 40 12 C 56 18, 66 4, 82 8 C 94 11, 100 5, 108 4" stroke="#B6D957" stroke-width="2.2" stroke-linecap="round" class="anim-flow-slow"/>
+            </svg>
+          </div>
+          <div class="telemetry-kpi-grid">
+            <div class="telemetry-kpi">
+              <span>Peak Module Eff.</span>
+              <strong class="tabular text-lime">22.8%</strong>
+            </div>
+            <div class="telemetry-kpi">
+              <span>Switchover Speed</span>
+              <strong class="tabular">&lt; 10 ms</strong>
+            </div>
+            <div class="telemetry-kpi">
+              <span>Output Warranty</span>
+              <strong class="tabular">30 Years</strong>
+            </div>
+            <div class="telemetry-kpi">
+              <span>LFP Cycle Life</span>
+              <strong class="tabular text-gold">8,000+</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KINETIC SOLAR TELEMETRY MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 22.8% N-Type TOPCon Efficiency</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2"/></svg> 420+ MW Clean Capacity Deployed</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4v4h-4z"/></svg> Cobalt-Free LiFePO4 Storage</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 30-Year Linear Power Warranty</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/></svg> Sub-10ms Automatic Blackout Transfer</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 22.8% N-Type TOPCon Efficiency</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2"/></svg> 420+ MW Clean Capacity Deployed</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4v4h-4z"/></svg> Cobalt-Free LiFePO4 Storage</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 30-Year Linear Power Warranty</span>
+        <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/></svg> Sub-10ms Automatic Blackout Transfer</span>
+      </div>
+    </div>
+
+    <!-- 2. KEY STATISTICS BAND -->
+    <section class="section" style="padding-block: clamp(2.5rem, 4vw, 3.5rem) 0;">
+      <div class="container">
+        <div class="stats-band" data-reveal>
+          <div class="stat-item">
+            <span class="stat-item__value tabular" data-count-to="420" data-suffix="+ MW">420+ MW</span>
+            <span class="stat-item__label">Clean Capacity Commissioned</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value tabular" data-count-to="18400" data-suffix="+">18,400+</span>
+            <span class="stat-item__label">Solar Homes &amp; Enterprises</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value tabular" data-count-to="312" data-suffix="k Tons">312k Tons</span>
+            <span class="stat-item__label">Annual CO2 Emissions Offset</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value tabular" data-count-to="98.6" data-decimals="1" data-suffix="%">98.6%</span>
+            <span class="stat-item__label">Client Satisfaction Index</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTRODUCTION & SOLAR BENEFITS BENTO -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <div class="section__title-wrap">
+            <span class="eyebrow">Why SunGrid Technology</span>
+            <h2>Precision engineering meets complete energy independence.</h2>
+            <p class="lead">From obsidian zero-busbar rooftop profiles to megawatt industrial microgrids, every component is engineered to outperform traditional grid power.</p>
+          </div>
+          <a href="about.html" class="btn btn--outline">
+            Our Engineering Story
+            <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <div>
+              <h3>N-Type Bifacial Harvest Efficiency</h3>
+              <p style="margin-block-start:0.6rem;">Zero light-induced degradation, superior high-heat temperature coefficients (-0.29%/°C), and dual-glass durability deliver up to 14% more cumulative lifetime kilowatt-hours per square meter.</p>
+            </div>
+            <div class="spec-list">
+              <span class="spec-chip">22.8% Cell Efficiency</span>
+              <span class="spec-chip">30-Year Linear Guarantee</span>
+              <span class="spec-chip">5400 Pa Snow Load</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--forest" data-reveal data-delay="1">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"></rect><path d="M10 3h4v4h-4zM12 11v6M9 14h6"></path></svg>
+            </div>
+            <div>
+              <h3>Cobalt-Free LFP Storage</h3>
+              <p style="margin-block-start:0.6rem;">Modular VaultCell lithium iron phosphate banks with sub-10ms UPS switchover protect your home or facility seamlessly during outages.</p>
+            </div>
+            <a href="products.html?category=Lithium%20Batteries" style="color:var(--sg-lime);font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:0.4rem;">
+              Explore Battery Systems
+              <svg class="icon-directional" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+              <h3>Architectural Integration</h3>
+              <p style="margin-block-start:0.6rem;">Concealed matte-black racking, integrated conduit channels, and 165 mph coastal wind uplift engineering.</p>
+            </div>
+          </article>
+
+          <article class="bento-card" data-reveal data-delay="1">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M18 9l-5 5-4-4-3 3"></path></svg>
+            </div>
+            <div>
+              <h3>Predictable 25-Year ROI</h3>
+              <p style="margin-block-start:0.6rem;">Shield yourself from compounding utility rate hikes with fixed-cost generation and automated tariff arbitrage.</p>
+            </div>
+          </article>
+
+          <article class="bento-card" data-reveal data-delay="2">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div>
+              <h3>24/7 Telemetry &amp; Care</h3>
+              <p style="margin-block-start:0.6rem;">Continuous cloud IV-curve monitoring paired with thermal drone diagnostics ensures peak lifetime harvest.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE ANIMATED MICROGRID ENERGY FLOW VECTOR STAGE -->
+        <div class="vector-stage" style="margin-block-start:3rem;" data-energy-stage data-reveal>
+          <div class="vector-stage__grid"></div>
+          <div class="vector-stage__inner">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;margin-block-end:1.5rem;">
+              <div>
+                <span class="live-pulse">Interactive Microgrid Flow Architecture</span>
+                <h3 style="color:var(--sg-cloud);margin-block-start:0.4rem;">See How SunGrid Orchestrates Every Watt</h3>
+              </div>
+              <div class="vector-mode-pills" role="group" aria-label="Simulate energy operating mode">
+                <button type="button" class="vector-mode-btn is-active" data-flow-mode="solar">Midday Peak Solar</button>
+                <button type="button" class="vector-mode-btn" data-flow-mode="battery">Evening LFP Dispatch</button>
+                <button type="button" class="vector-mode-btn" data-flow-mode="island">Outage Islanding</button>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 920 310" width="100%" role="img" aria-label="Animated Solar Microgrid Vector Schematic connecting Sun, Solar Array, Hybrid Inverter, Battery Storage, Smart Home, and Grid">
+              <defs>
+                <linearGradient id="pvGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#174D3A"/>
+                  <stop offset="100%" stop-color="#0E1B1C"/>
+                </linearGradient>
+                <filter id="glowLime" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Animated Sun & Solar Rays -->
+              <g transform="translate(88, 76)">
+                <circle cx="0" cy="0" r="34" fill="rgba(242,184,75,0.16)" class="anim-pulse-glow"/>
+                <circle cx="0" cy="0" r="20" fill="#F2B84B"/>
+                <g stroke="#F2B84B" stroke-width="2.2" stroke-linecap="round" class="anim-spin-slow">
+                  <line x1="0" y1="-34" x2="0" y2="-42"/><line x1="0" y1="34" x2="0" y2="42"/>
+                  <line x1="-34" y1="0" x2="-42" y2="0"/><line x1="34" y1="0" x2="42" y2="0"/>
+                  <line x1="-24" y1="-24" x2="-30" y2="-30"/><line x1="24" y1="24" x2="30" y2="30"/>
+                  <line x1="-24" y1="24" x2="-30" y2="30"/><line x1="24" y1="-24" x2="30" y2="-30"/>
+                </g>
+                <path d="M36 16 L96 42" stroke="#F2B84B" stroke-width="2" class="anim-flow-slow"/>
+                <path d="M26 32 L86 58" stroke="#F2B84B" stroke-width="2" class="anim-flow-slow"/>
+              </g>
+
+              <!-- Node 1: N-Type Solar Array -->
+              <g transform="translate(170, 95)">
+                <rect x="0" y="0" width="160" height="104" rx="14" fill="url(#pvGrad)" stroke="#B6D957" stroke-width="1.8"/>
+                <path d="M18 32 L142 32 M18 54 L142 54 M18 76 L142 76 M58 18 L58 84 M102 18 L102 84" stroke="rgba(182,217,87,0.38)" stroke-width="1.2"/>
+                <text x="80" y="-12" fill="#F2B84B" font-family="Manrope, sans-serif" font-size="12" font-weight="700" text-anchor="middle">N-TYPE PV ARRAY</text>
+              </g>
+
+              <!-- Energy Flow Path: PV -> Hybrid Inverter -->
+              <g data-path-pv>
+                <path d="M330 148 L412 148" stroke="#F2B84B" stroke-width="3.2" filter="url(#glowLime)" class="anim-flow"/>
+              </g>
+
+              <!-- Node 2: Central AuroraPro Hybrid Inverter -->
+              <g transform="translate(412, 88)">
+                <rect x="0" y="0" width="124" height="122" rx="18" fill="#172A2B" stroke="#B6D957" stroke-width="2.2"/>
+                <circle cx="62" cy="48" r="24" fill="rgba(182,217,87,0.14)" stroke="#B6D957" stroke-width="1.6"/>
+                <polygon points="64,34 52,50 61,50 58,64 72,47 62,47" fill="#B6D957"/>
+                <text x="62" y="92" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="12" font-weight="800" text-anchor="middle">AURORAPRO</text>
+                <text x="62" y="108" fill="#B6D957" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="middle">&lt;10ms Hybrid Hub</text>
+              </g>
+
+              <!-- Flow Path: Inverter -> Battery (Bottom) -->
+              <g data-path-bat>
+                <path d="M474 210 L474 244 L290 244" fill="none" stroke="#B6D957" stroke-width="3" class="anim-flow"/>
+              </g>
+
+              <!-- Node 3: VaultCell LFP Battery -->
+              <g transform="translate(150, 218)">
+                <rect x="0" y="0" width="140" height="68" rx="12" fill="#10382A" stroke="#B6D957" stroke-width="1.8"/>
+                <rect x="14" y="20" width="22" height="28" rx="4" fill="#B6D957"/>
+                <rect x="40" y="20" width="22" height="28" rx="4" fill="#B6D957" opacity="0.82"/>
+                <rect x="66" y="20" width="22" height="28" rx="4" fill="#B6D957" opacity="0.55" class="anim-pulse-glow"/>
+                <text x="114" y="34" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="11" font-weight="800" text-anchor="middle">LFP</text>
+                <text x="114" y="48" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">VaultCell</text>
+              </g>
+
+              <!-- Flow Path: Inverter -> Smart Home + EV -->
+              <g data-path-home>
+                <path d="M536 126 L675 90" fill="none" stroke="#B6D957" stroke-width="3.2" filter="url(#glowLime)" class="anim-flow"/>
+              </g>
+
+              <!-- Node 4: Smart Home & EV -->
+              <g transform="translate(675, 40)">
+                <rect x="0" y="0" width="186" height="96" rx="16" fill="#172A2B" stroke="#DCE8D8" stroke-width="1.6"/>
+                <path d="M36 52 L58 34 L80 52 V74 H36 Z" fill="rgba(182,217,87,0.18)" stroke="#B6D957" stroke-width="1.8"/>
+                <text x="128" y="46" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="12" font-weight="800" text-anchor="middle">HOME &amp; EV</text>
+                <text x="128" y="64" fill="#B6D957" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">24/7 Clean Loads</text>
+              </g>
+
+              <!-- Flow Path: Inverter -> Utility Grid -->
+              <g data-path-grid>
+                <path d="M536 178 L675 218" fill="none" stroke="#F2B84B" stroke-width="2.8" class="anim-flow"/>
+              </g>
+
+              <!-- Node 5: Utility Grid -->
+              <g transform="translate(675, 174)">
+                <rect x="0" y="0" width="186" height="90" rx="16" fill="#172A2B" stroke="#F2B84B" stroke-width="1.5"/>
+                <path d="M46 68 L56 26 L66 68 M40 44 L72 44 M44 56 L68 56" fill="none" stroke="#F2B84B" stroke-width="1.8" stroke-linecap="round"/>
+                <text x="128" y="42" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="12" font-weight="800" text-anchor="middle">UTILITY GRID</text>
+                <text x="128" y="60" fill="#F2B84B" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Net Credit / Sync</text>
+              </g>
+            </svg>
+
+            <p data-flow-caption style="color:var(--text-inverse-muted);font-size:0.94rem;margin-block-start:0.85rem;max-width:78ch;"></p>
+
+            <div class="vector-telemetry-bar">
+              <div class="vector-kpi"><span>Solar Generation</span><strong class="tabular text-gold" data-kpi-pv>14.2 kW</strong></div>
+              <div class="vector-kpi"><span>VaultCell LFP Bank</span><strong class="tabular text-lime" data-kpi-bat>+6.4 kW</strong></div>
+              <div class="vector-kpi"><span>Home &amp; EV Demand</span><strong class="tabular" style="color:var(--sg-cloud);" data-kpi-home>4.1 kW</strong></div>
+              <div class="vector-kpi"><span>Grid Interaction</span><strong class="tabular text-lime" data-kpi-grid>+3.7 kW</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED SOLAR SOLUTIONS -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <div class="section__title-wrap">
+            <span class="eyebrow">Tailored Systems</span>
+            <h2>Featured Solar Solutions</h2>
+            <p>Scalable clean-energy architectures custom-engineered for private residences, corporate campuses, and industrial hubs.</p>
+          </div>
+          <a href="solutions.html" class="btn btn--primary">
+            All 6 Solar Solutions
+            <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card" data-reveal>
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">Residential</span>
+              <img src="assets/images/solution-residential.webp" alt="Modern minimalist house with all-black architectural solar roof panels" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>5 kW – 24 kW</span><span>•</span><span>30-Yr Output Warranty</span></div>
+              <h3 class="card__title">Architectural Rooftop Solar</h3>
+              <p>Zero-busbar all-black photovoltaic rooftops built to blend seamlessly with timber, metal, and tile residences.</p>
+              <div class="card__footer">
+                <a href="solution-details.html?solution=residential" class="btn btn--outline btn--sm">Explore Specs</a>
+                <a href="request-quote.html?solution=residential" class="btn btn--primary btn--sm">Get Quote</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal data-delay="1">
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">Commercial</span>
+              <img src="assets/images/solution-commercial.webp" alt="Commercial office campus featuring cantilevered solar carport parking structures" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>50 kW – 1.5 MW</span><span>•</span><span>3.2–4.8 Yr Payback</span></div>
+              <h3 class="card__title">Commercial &amp; Solar Carports</h3>
+              <p>Non-penetrating flat-roof arrays and EV-ready cantilevered solar parking structures that slash peak demand fees.</p>
+              <div class="card__footer">
+                <a href="solution-details.html?solution=commercial" class="btn btn--outline btn--sm">Explore Specs</a>
+                <a href="request-quote.html?solution=commercial" class="btn btn--primary btn--sm">Get Quote</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal data-delay="2">
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">Hybrid + LFP</span>
+              <img src="assets/images/solution-hybrid.webp" alt="Sleek wall-mounted indoor hybrid solar inverter and battery energy storage unit" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>10 kW – 500 kW</span><span>•</span><span>&lt;10ms Backup</span></div>
+              <h3 class="card__title">Hybrid Storage Microgrids</h3>
+              <p>Combine high-yield generation with intelligent LFP storage for zero-interruption power through storms and rate peaks.</p>
+              <div class="card__footer">
+                <a href="solution-details.html?solution=hybrid" class="btn btn--outline btn--sm">Explore Specs</a>
+                <a href="request-quote.html?solution=hybrid" class="btn btn--primary btn--sm">Get Quote</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS SHOWCASE -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <div class="section__title-wrap">
+            <span class="eyebrow">Proven Field Performance</span>
+            <h2>Featured Solar Installations</h2>
+            <p>Explore commissioned installations delivering measurable kilowatt-hours and carbon neutrality across diverse climates.</p>
+          </div>
+          <a href="projects.html" class="btn btn--outline">
+            View Full Portfolio
+            <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card" data-reveal>
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">Monterey, CA</span>
+              <img src="assets/images/project-villa-coastal.webp" alt="Coastal Horizon luxury oceanfront villa with integrated solar array" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Residential</span><span>•</span><span class="tabular">18.6 kW + 30.8 kWh</span></div>
+              <h3 class="card__title">Coastal Horizon Zero-Energy Villa</h3>
+              <p>Marine-grade 42-panel obsidian array delivering 29.4 MWh annually with seamless coastal storm autonomy.</p>
+              <div class="card__footer">
+                <span class="tabular" style="font-weight:700;color:var(--text-accent);">20.8 tons CO2/yr</span>
+                <a href="project-details.html?project=coastal-horizon-villa" class="btn btn--primary btn--sm">Case Study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal data-delay="1">
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">Austin, TX</span>
+              <img src="assets/images/project-tech-campus.webp" alt="Verde BioTech glass corporate headquarters powered by rooftop solar arrays" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Commercial</span><span>•</span><span class="tabular">840 kW + 24 EV Bays</span></div>
+              <h3 class="card__title">Verde BioTech Corporate Campus</h3>
+              <p>Ballasted lab roof array and 4 architectural EV carports powering 78% of campus clean energy demand.</p>
+              <div class="card__footer">
+                <span class="tabular" style="font-weight:700;color:var(--text-accent);">1,385 MWh/yr</span>
+                <a href="project-details.html?project=verde-tech-campus" class="btn btn--primary btn--sm">Case Study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal data-delay="2">
+            <div class="card__media">
+              <span class="badge badge--dark card__overlay-badge">San Joaquin, CA</span>
+              <img src="assets/images/project-agritech.webp" alt="Agrivoltaic solar tracker farm elevated above lush agricultural crops" loading="lazy">
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Utility Scale</span><span>•</span><span class="tabular">18.5 MW Agrivoltaic</span></div>
+              <h3 class="card__title">Meadowbrook Agrivoltaic Solar Park</h3>
+              <p>Dual-use elevated solar trackers generating 37,800 MWh annually while cutting farm irrigation water use 28%.</p>
+              <div class="card__footer">
+                <span class="tabular" style="font-weight:700;color:var(--text-accent);">26.7k tons CO2/yr</span>
+                <a href="project-details.html?project=meadowbrook-agrivoltaic" class="btn btn--primary btn--sm">Case Study</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER TESTIMONIALS SLIDER -->
+    <section class="section section--sage">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <div class="section__title-wrap">
+            <span class="eyebrow">Client Voices</span>
+            <h2>Trusted by architects, homeowners &amp; operations leaders.</h2>
+          </div>
+        </div>
+
+        <div class="slider-shell" data-slider data-reveal>
+          <div class="slider-viewport">
+            <div class="slider-track">
+              <div class="testimonial-slide">
+                <div>
+                  <p class="testimonial-quote">“SunGrid’s all-black shingled panels transformed our coastal home without sacrificing a single architectural line. During three winter windstorms, our VaultCell batteries took over before we even noticed the grid dropped.”</p>
+                  <div class="testimonial-author">
+                    <div>
+                      <strong style="display:block;font-family:var(--font-heading);">Claire &amp; Henrik Lindqvist</strong>
+                      <span style="font-size:0.86rem;color:var(--text-muted);">Monterey Residence • 18.6 kW Hybrid System</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimonial-metric-box">
+                  <span class="badge">Verified Telemetry</span>
+                  <strong class="tabular" style="font-size:2.3rem;font-family:var(--font-heading);color:var(--text-accent);">98% Offset</strong>
+                  <p style="font-size:0.9rem;">Annual electricity bill dropped from $540/mo to fixed $14 grid connection fee while charging two EVs.</p>
+                </div>
+              </div>
+
+              <div class="testimonial-slide">
+                <div>
+                  <p class="testimonial-quote">“Their engineering team stamped the structural calculations, coordinated the 480V interconnection, and commissioned 840 kW ahead of schedule with zero disruption to our active biotech laboratories.”</p>
+                  <div class="testimonial-author">
+                    <div>
+                      <strong style="display:block;font-family:var(--font-heading);">Dr. Samuel Okafor</strong>
+                      <span style="font-size:0.86rem;color:var(--text-muted);">VP of Facilities, Verde BioTech Austin</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimonial-metric-box">
+                  <span class="badge badge--gold">Commercial ROI</span>
+                  <strong class="tabular" style="font-size:2.3rem;font-family:var(--font-heading);color:var(--text-accent);">$264k / yr</strong>
+                  <p style="font-size:0.9rem;">Measured Year-1 utility savings including peak demand charge shaving across campus chillers.</p>
+                </div>
+              </div>
+
+              <div class="testimonial-slide">
+                <div>
+                  <p class="testimonial-quote">“In the Phoenix summer heat, most solar roofs derate heavily at 3 PM. SunGrid’s N-Type bifacial arrays plus our 2.5 MWh battery bank cut our warehouse peak refrigeration costs by over 62%.”</p>
+                  <div class="testimonial-author">
+                    <div>
+                      <strong style="display:block;font-family:var(--font-heading);">Rachel Hernandez</strong>
+                      <span style="font-size:0.86rem;color:var(--text-muted);">Director of Operations, Solaris Cold-Chain</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimonial-metric-box">
+                  <span class="badge">Industrial BESS</span>
+                  <strong class="tabular" style="font-size:2.3rem;font-family:var(--font-heading);color:var(--text-accent);">3.1 Years</strong>
+                  <p style="font-size:0.9rem;">Projected net payback period including federal clean energy credit and MACRS depreciation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <div class="slider-dots"></div>
+            <div class="slider-arrows">
+              <button type="button" class="slider-btn" data-slide-prev aria-label="Previous testimonial">
+                <svg class="icon-directional" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" class="slider-btn" data-slide-next aria-label="Next testimonial">
+                <svg class="icon-directional" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SUSTAINABILITY HIGHLIGHTS -->
+    <section class="section">
+      <div class="container grid-split">
+        <div data-reveal>
+          <span class="eyebrow">Measurable Planetary Stewardship</span>
+          <h2>Clean power backed by circular manufacturing &amp; 30-year longevity.</h2>
+          <p class="lead" style="margin-block:1.1rem 1.75rem;">
+            Every SunGrid deployment prioritizes cobalt-free LFP chemistry, lead-free solder modules, and certified end-of-life silicon reclamation—achieving energy payback in under 14 months.
+          </p>
+          <ul class="checklist" style="margin-block-end:2rem;">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>100% Cobalt-Free Storage:</strong> Safer thermal stability and ethically sourced LiFePO4 chemistry.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>312,000+ Tons CO2 Displaced:</strong> Equivalent to removing 67,000 combustion vehicles yearly.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Dual-Use Agrivoltaics:</strong> Co-locating utility arrays with organic crops and pollinator habitats.</span>
+            </li>
+          </ul>
+          <div class="hero-cta-row">
+            <a href="energy-calculator.html" class="btn btn--primary">Calculate Your Carbon Offset</a>
+            <a href="installation-process.html" class="btn btn--outline">See Our 8-Step Process</a>
+          </div>
+        </div>
+
+        <div class="card" data-reveal data-delay="1">
+          <div class="card__media card__media--tall">
+            <img src="assets/images/blog-architecture.webp" alt="Sustainable timber and solar-integrated architecture framed by greenery" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CONVERSION CTA -->
+    <section class="section" style="padding-block-start: 0;">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--light">Start Your Transition</span>
+            <h2>Ready to own your clean energy future?</h2>
+            <p>Request a complimentary 3D satellite shade analysis, itemized ROI forecast, and custom engineering quote within 24 hours.</p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="request-quote.html" class="btn btn--lime btn--lg">Request a Custom Quote</a>
+            <a href="pricing.html" class="btn btn--outline-light btn--lg">Compare Pricing Tiers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARCHITECTURAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col footer-col--company">
+          <a href="index.html" class="brand brand--light" aria-label="SunGrid Home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                <g class="brand__rays">
+                  <path d="M30.5 11.2C30.5 10.3 31.2 9.6 32 9.6C32.8 9.6 33.5 10.3 33.5 11.2L33 17.4C32.95 18 32.5 18.4 32 18.4C31.5 18.4 31.05 18 31 17.4L30.5 11.2Z" fill="#FFE08A"/>
+                  <path d="M18.9 15.9C18.35 15.15 18.5 14.1 19.25 13.55C20 13 21.05 13.2 21.6 13.95L24.8 19.25C25.1 19.75 24.95 20.4 24.45 20.7C23.95 21 23.3 20.85 22.95 20.35L18.9 15.9Z" fill="#FAD06C"/>
+                  <path d="M45.1 15.9C45.65 15.15 45.5 14.1 44.75 13.55C44 13 42.95 13.2 42.4 13.95L39.2 19.25C38.9 19.75 39.05 20.4 39.55 20.7C40.05 21 40.7 20.85 41.05 20.35L45.1 15.9Z" fill="#FAD06C"/>
+                  <path d="M11.6 25.4C10.8 25.05 10.45 24.1 10.8 23.3C11.15 22.5 12.1 22.15 12.9 22.5L18.4 25.6C18.9 25.85 19.1 26.45 18.85 26.95C18.6 27.45 18 27.65 17.5 27.4L11.6 25.4Z" fill="#F2B84B"/>
+                  <path d="M52.4 25.4C53.2 25.05 53.55 24.1 53.2 23.3C52.85 22.5 51.9 22.15 51.1 22.5L45.6 25.6C45.1 25.85 44.9 26.45 45.15 26.95C45.4 27.45 46 27.65 46.5 27.4L52.4 25.4Z" fill="#F2B84B"/>
+                </g>
+                <path class="brand__sun" d="M21 34A11 11 0 0 1 43 34Z" fill="#F6C45A"/>
+                <path d="M24.5 34A7.5 7.5 0 0 1 39.5 34Z" fill="#FFEBA8" fill-opacity="0.55"/>
+                <path d="M10.5 35.6H53.5" stroke="#B6D957" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M15.2 38.6H48.8L53.4 51.6H10.6L15.2 38.6Z" fill="#0E2520" fill-opacity="0.88" stroke="#B6D957" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M13 45H51" stroke="#DCE8D8" stroke-width="1.6" stroke-opacity="0.65"/>
+                <path d="M26.2 38.6L23.8 51.6M37.8 38.6L40.2 51.6" stroke="#B6D957" stroke-width="1.8" stroke-opacity="0.9"/>
+              </svg>
+            </span>
+            <span class="brand__wordmark">
+              <span class="brand__name">Sun<span class="brand__accent">Grid</span></span>
+              <span class="brand__tag">Solar Energy</span>
+            </span>
+          </a>
+          <p class="footer-company-desc">SunGrid designs and installs architectural solar roofs, high-efficiency N-Type photovoltaic arrays, hybrid inverters and cobalt-free LFP battery storage for homes, businesses and utility campuses — engineered for decades of clean, independent power.</p>
+          <ul class="footer-socials" aria-label="SunGrid on social media">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 3.678a8.322 8.322 0 1 1 0 16.644 8.322 8.322 0 0 1 0-16.644zM12 8.163a3.837 3.837 0 1 0 0 7.674 3.837 3.837 0 0 0 0-7.674zm7.846-2.41a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg></a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.291 19.491h2.039L6.486 3.24H4.298z"></path></svg></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer quick links">
+          <h2 class="footer-heading">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-2.html">Home 2</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="solution-details.html">Services</a></li>
+            <li><a href="solutions.html">Solar Solutions</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Contact Us</h2>
+          <ul class="footer-contact-list">
+            <li>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              <span>540 Brannan Street, Suite 400<br>San Francisco, CA 94107</span>
+            </li>
+            <li>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.61a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.46-1.21a2 2 0 0 1 2.11-.45c.83.31 1.71.53 2.61.65A2 2 0 0 1 22 16.92z"></path></svg>
+              <a href="tel:+14158904420">+1 (415) 890-4420</a>
+            </li>
+            <li>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              <a href="mailto:hello@sungrid.energy">hello@sungrid.energy</a>
+            </li>
+            <li>
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <span>Mon–Sat · 7:00 AM – 7:00 PM PT<br>24/7 emergency support</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--newsletter">
+          <h2 class="footer-heading">Newsletter</h2>
+          <p class="footer-newsletter-desc">Get solar engineering insights, product news and exclusive offers from SunGrid, straight to your inbox.</p>
+          <form class="footer-newsletter-form" data-newsletter-form>
+            <label class="sr-only" for="footer-newsletter-email">Email address</label>
+            <input id="footer-newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit">
+              Subscribe
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 SunGrid Energy Technologies Inc. All rights reserved.</p>
+        <nav class="footer-legal" aria-label="Legal and site information">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="footer-legal-sep" aria-hidden="true">|</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <span class="footer-legal-sep" aria-hidden="true">|</span>
+          <a href="sitemap.html">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+</body>
+</html>
