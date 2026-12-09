@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
