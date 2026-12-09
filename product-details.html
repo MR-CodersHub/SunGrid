@@ -185,7 +185,7 @@
     <div id="product-detail-root">
       <section class="page-hero">
         <div class="page-hero__bg" aria-hidden="true">
-          <img src="assets/images/product-panel.webp" alt="" loading="eager">
+          <img src="assets/images/hero-product-details.webp" alt="" loading="eager">
         </div>
         <div class="container">
           <span class="eyebrow eyebrow--light" id="pd-category">Solar Panels</span>
@@ -249,39 +249,183 @@
         </div>
       </section>
 
-      <!-- Technical Datasheet & Warranty -->
+      <!-- 2. DATASHEET METRICS & TESTBENCH TELEMETRY -->
       <section class="section section--surface">
-        <div class="container grid-2">
-          <div>
+        <div class="container">
+          <div class="pd-section-head" data-reveal>
             <span class="eyebrow">Datasheet Metrics</span>
-            <h2 style="margin-block-end:1.25rem;">Technical Specifications</h2>
-            <div class="table-wrap">
-              <table class="spec-table">
+            <h2 class="pd-section-title">Technical Specifications &amp; Lab Ratings</h2>
+            <p class="pd-section-sub">Complete electrical, thermal, structural, and compliance parameters validated across serialized factory flash-test logs.</p>
+          </div>
+
+          <div class="pd-ds-grid">
+            <div class="pd-ds-table-card" data-reveal="left">
+              <div class="pd-ds-table-head">
+                <div>
+                  <span class="badge">Verified Parameter Table</span>
+                  <h3 style="margin-block-start:0.4rem;">Hardware Rating Schedule</h3>
+                </div>
+                <span class="spec-chip">IEC / UL Tolerance Audited</span>
+              </div>
+              <table class="pd-spec-table">
                 <tbody id="pd-specs-body"></tbody>
               </table>
             </div>
+
+            <aside class="pd-ds-telemetry" data-reveal="right" data-delay="1">
+              <span class="live-pulse">STC &amp; NOCT Testbench</span>
+              <h3>Batch-Verified Performance Envelope</h3>
+              <p>Each serialized unit clears accelerated thermal cycling, damp-heat ingress, and mechanical uplift testing before pallet release.</p>
+
+              <div class="pd-ds-svg-frame">
+                <svg viewBox="0 0 360 155" width="100%" role="img" aria-label="30-Year Hardware Retention Telemetry Curve">
+                  <defs>
+                    <linearGradient id="pdCurveFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#B6D957" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#B6D957" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="44" y1="32" x2="340" y2="32" stroke="rgba(220,232,216,0.12)" stroke-dasharray="4 4"/>
+                  <line x1="44" y1="64" x2="340" y2="64" stroke="rgba(242,184,75,0.28)" stroke-dasharray="4 4"/>
+                  <line x1="44" y1="100" x2="340" y2="100" stroke="rgba(220,232,216,0.1)"/>
+                  <line x1="44" y1="128" x2="340" y2="128" stroke="rgba(220,232,216,0.2)"/>
+                  <text x="8" y="36" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="9" font-weight="700">100%</text>
+                  <text x="6" y="68" fill="#F2B84B" font-family="Inter, sans-serif" font-size="9" font-weight="700">87.4%</text>
+                  <path d="M46 34 C126 38, 226 46, 336 60 L336 128 L46 128 Z" fill="url(#pdCurveFill)"/>
+                  <path d="M46 34 C126 38, 226 46, 336 60" fill="none" stroke="#B6D957" stroke-width="2.6" stroke-linecap="round" class="pd-ds-curve"/>
+                  <circle cx="336" cy="60" r="5" fill="#F2B84B" class="anim-pulse-glow"/>
+                  <text x="46" y="146" fill="#AFC3B6" font-family="Manrope, sans-serif" font-size="9" font-weight="700">COMMISSIONING (YR 0)</text>
+                  <text x="336" y="146" fill="#B6D957" font-family="Manrope, sans-serif" font-size="9" font-weight="800" text-anchor="end">YR 30 FLOOR</text>
+                </svg>
+              </div>
+
+              <div class="pd-lab-pills">
+                <div class="pd-lab-pill">
+                  <span class="pd-lab-pill__lbl">Ingress &amp; Coat</span>
+                  <span class="pd-lab-pill__val">IP65 / Coastal Grade</span>
+                </div>
+                <div class="pd-lab-pill">
+                  <span class="pd-lab-pill__lbl">Mechanical Spec</span>
+                  <span class="pd-lab-pill__val">5400 Pa Snow / 165 mph</span>
+                </div>
+                <div class="pd-lab-pill">
+                  <span class="pd-lab-pill__lbl">Thermal Lock</span>
+                  <span class="pd-lab-pill__val">UL 9540 / Zero LID</span>
+                </div>
+                <div class="pd-lab-pill">
+                  <span class="pd-lab-pill__lbl">Fleet Traceability</span>
+                  <span class="pd-lab-pill__val">Flash-Log Serialized</span>
+                </div>
+              </div>
+
+              <a href="request-quote.html" class="btn btn--lime" style="margin-block-start:auto;justify-content:center;">
+                Request CAD &amp; Electrical Brief
+                <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. QUALITY ASSURANCE & COVERAGE -->
+      <section class="section section--sage">
+        <div class="container">
+          <div class="pd-section-head" data-reveal>
+            <span class="eyebrow">Quality Assurance</span>
+            <h2 class="pd-section-title">Zero-compromise warranty &amp; certification coverage.</h2>
+            <p class="pd-section-sub">Serialized traceability, third-party UL and IEC safety listings, and seamless ownership transferability across multi-decade lifespans.</p>
           </div>
 
-          <div>
-            <span class="eyebrow">Quality Assurance</span>
-            <h2 style="margin-block-end:1.25rem;">Warranty &amp; Certification Coverage</h2>
-            <div class="bento-card" style="height:auto;">
-              <svg viewBox="0 0 360 110" width="100%" role="img" aria-label="Tier-1 Solar Certification Vector Diagram">
-                <rect x="4" y="4" width="352" height="102" rx="12" fill="#172A2B" stroke="#B6D957" stroke-width="1.2"/>
-                <circle cx="52" cy="55" r="26" fill="rgba(182,217,87,0.16)" stroke="#B6D957" stroke-width="1.8" class="anim-pulse-glow"/>
-                <text x="52" y="60" fill="#B6D957" font-family="Manrope, sans-serif" font-size="12" font-weight="800" text-anchor="middle">30 YR</text>
-                <path d="M88 55 H132" stroke="#F2B84B" stroke-width="2" class="anim-flow"/>
-                <text x="142" y="46" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="12" font-weight="800">87.4% Output Guarantee</text>
-                <text x="142" y="66" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5">IEC 61215 • UL 9540 • Zero LID Wafer</text>
-              </svg>
-              <h3>Zero-Compromise Protection</h3>
-              <p>All SunGrid hardware carries serialized traceability, third-party UL/IEC certification, and seamless warranty transferability if you sell your property.</p>
-              <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Guaranteed minimum 87.4% output at Year 30 on N-Type modules</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>10-Year workmanship &amp; roof penetration waterproof warranty</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>Automated OTA inverter firmware &amp; battery BMS health monitoring</span></li>
-              </ul>
-              <a href="products.html" class="btn btn--outline">Back to Full Catalog</a>
+          <div class="pd-qa-layout">
+            <article class="pd-qa-hero-card" data-reveal="left" data-tilt-card>
+              <div class="pd-qa-svg-box">
+                <svg viewBox="0 0 380 170" width="100%" role="img" aria-label="Tier-1 Solar Certification Orbital Guarantee Diagram">
+                  <circle cx="92" cy="85" r="58" fill="rgba(182,217,87,0.06)" stroke="#B6D957" stroke-width="1.6" stroke-dasharray="7 6" class="anim-spin-slow"/>
+                  <circle cx="92" cy="85" r="44" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="4 5" class="anim-spin-reverse"/>
+                  <circle cx="92" cy="85" r="32" fill="#10382A" stroke="#B6D957" stroke-width="1.8"/>
+                  <text x="92" y="82" fill="#F8FAF5" font-family="Manrope, sans-serif" font-size="14" font-weight="800" text-anchor="middle">30 YR</text>
+                  <text x="92" y="99" fill="#B6D957" font-family="Manrope, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" text-anchor="middle">WARRANTY</text>
+
+                  <path d="M150 62 C164 56, 168 54, 176 54" stroke="#F2B84B" stroke-width="2" fill="none" class="anim-flow"/>
+                  <path d="M150 108 C164 114, 168 116, 176 116" stroke="#B6D957" stroke-width="2" fill="none" class="anim-flow"/>
+
+                  <rect x="176" y="28" width="192" height="52" rx="12" fill="rgba(248,250,245,0.06)" stroke="#F2B84B" stroke-width="1.4"/>
+                  <text x="190" y="50" fill="#F2B84B" font-family="Manrope, sans-serif" font-size="11.5" font-weight="800">87.4% OUTPUT FLOOR</text>
+                  <text x="190" y="68" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5">Linear Performance @ Year 30</text>
+
+                  <rect x="176" y="92" width="192" height="52" rx="12" fill="rgba(248,250,245,0.06)" stroke="#B6D957" stroke-width="1.4"/>
+                  <text x="190" y="114" fill="#B6D957" font-family="Manrope, sans-serif" font-size="11.5" font-weight="800">SINGLE-CLAIM PORTAL</text>
+                  <text x="190" y="132" fill="#DCE8D8" font-family="Inter, sans-serif" font-size="10.5">100% Transferable Asset Coverage</text>
+                </svg>
+              </div>
+
+              <h3>Multi-Decade Transferable Asset Security</h3>
+              <p>If a home or commercial facility changes ownership, every remaining year of SunGrid’s product, structural waterproofing, and linear output guarantee transfers automatically at zero fee.</p>
+
+              <div class="pd-qa-actions">
+                <a href="request-quote.html" class="btn btn--lime">
+                  Verify Property Eligibility
+                  <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="products.html" class="btn btn--outline-light">Back to Full Catalog</a>
+              </div>
+            </article>
+
+            <div class="pd-qa-stack">
+              <article class="pd-qa-item" data-reveal="right" data-tilt-card>
+                <div class="pd-qa-item__top">
+                  <span class="badge">01 · Linear Output Guarantee</span>
+                  <span class="pd-qa-item__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  </span>
+                </div>
+                <h3>87.4% Minimum Capacity Through Year 30</h3>
+                <p>Phosphorus-doped N-Type wafers eliminate boron-oxygen light degradation, guaranteeing conservative baseline kWh production verified at annual intervals.</p>
+                <div class="pd-qa-bar"><span class="pd-qa-bar__fill" style="--qa-pct:94%;"></span></div>
+              </article>
+
+              <article class="pd-qa-item" data-reveal="right" data-delay="1" data-tilt-card>
+                <div class="pd-qa-item__top">
+                  <span class="badge badge--gold">02 · Structural &amp; Waterproofing</span>
+                  <span class="pd-qa-item__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                </div>
+                <h3>10-Year Weatherproof &amp; Racking Integrity</h3>
+                <p>Dual EPDM sealants, marine stainless hardware, and PE-certified wind uplift engineering protect every roof penetration under our unified installer bond.</p>
+                <div class="pd-qa-bar"><span class="pd-qa-bar__fill" style="--qa-pct:90%;"></span></div>
+              </article>
+
+              <article class="pd-qa-item" data-reveal="right" data-delay="2" data-tilt-card>
+                <div class="pd-qa-item__top">
+                  <span class="badge">03 · Connected Telemetry SLA</span>
+                  <span class="pd-qa-item__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </span>
+                </div>
+                <h3>24/7 Cloud BMS &amp; Automated OTA Firmware</h3>
+                <p>Continuous per-string diagnostic health scans, automated tariff dispatch optimization, and zero-downtime grid-code security patches included for life.</p>
+                <div class="pd-qa-bar"><span class="pd-qa-bar__fill" style="--qa-pct:96%;"></span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="pd-cert-strip" data-reveal>
+            <div class="pd-cert-badge-card">
+              <span class="pd-cert-badge-card__dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><strong class="pd-cert-badge-card__code">UL 9540 / 1741</strong><span class="pd-cert-badge-card__lbl">Battery &amp; Grid Safety</span></div>
+            </div>
+            <div class="pd-cert-badge-card">
+              <span class="pd-cert-badge-card__dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><strong class="pd-cert-badge-card__code">IEC 61215 &amp; 61730</strong><span class="pd-cert-badge-card__lbl">Structural Hail &amp; Load</span></div>
+            </div>
+            <div class="pd-cert-badge-card">
+              <span class="pd-cert-badge-card__dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><strong class="pd-cert-badge-card__code">UL 2703 Listed</strong><span class="pd-cert-badge-card__lbl">Integrated Ground Bonding</span></div>
+            </div>
+            <div class="pd-cert-badge-card">
+              <span class="pd-cert-badge-card__dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><strong class="pd-cert-badge-card__code">ISO 9001 &amp; 14001</strong><span class="pd-cert-badge-card__lbl">Quality &amp; Circularity Audit</span></div>
             </div>
           </div>
         </div>

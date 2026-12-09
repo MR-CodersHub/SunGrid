@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card, .pr-eco-node, .pr-bench-card, .pr-tier-card, .pr-assurance-card, .pd-qa-hero-card, .pd-qa-item');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -812,6 +812,81 @@
     });
   }
 
+  function initProductsEcosystem() {
+    document.querySelectorAll('[data-pr-ecosystem]').forEach((stage) => {
+      const buttons = stage.querySelectorAll('[data-eco-stack]');
+      const stacks = {
+        residential: {
+          nodes: [
+            { title: 'ApexSlate 440W Roof Array', desc: 'Zero-busbar obsidian shingles mounted flush via AeroLock rails for seamless rooftop architecture.', spec: '22.1% Eff · 165 mph Wind' },
+            { title: 'AuroraPro 12kW Hybrid', desc: 'Triple-MPPT bi-directional inverter syncing rooftop DC harvest, LFP bank, and home split-phase loads.', spec: '98.4% Eff · IP66 Rated' },
+            { title: 'VaultCell 15.4 kWh Tower', desc: 'Blind-mate modular LFP bank expands cleanly from 15.4 to 92.4 kWh with self-heating winter film.', spec: '8,000+ Cycles · 100% DoD' },
+            { title: 'GridLink 22kW EV + UPS', desc: 'Routes excess afternoon PV directly into electric vehicles while guarding essential panels below 10ms.', spec: 'Dynamic 1A Solar Divert' }
+          ],
+          arch: 'Split-Phase 120/240V AC',
+          eff: '96.8% Ecosystem Eff.',
+          sw: '< 10 ms Blackout Lock',
+          warranty: '25–30 Yr Unified Claim'
+        },
+        commercial: {
+          nodes: [
+            { title: 'HeliosCore 580W Bifacial', desc: 'Dual-glass N-Type TOPCon modules capturing up to 25% rear-side albedo gain off white TPO roofs.', spec: '22.8% Front + 25% Albedo' },
+            { title: 'AuroraGrid 30kW 3-Phase', desc: '4-MPPT commercial converter with integrated AFCI protection, SCADA telemetry, and black-start grid lock.', spec: '98.7% Peak · 400/480V' },
+            { title: 'TerraBank 48V Cluster', desc: 'High-surge industrial LFP rack array delivering 15 kW peak output for HVAC, cold rooms, and lifts.', spec: '94.8% RTE · Hot-Swap Trays' },
+            { title: 'AeroLock Fleet Carports', desc: 'Heavy-span 6005-T6 canopies pairing EV fast charging bays directly with solar SCADA load shedding.', spec: 'UL 2703 Integrated Bond' }
+          ],
+          arch: '3-Phase 400V / 480V SCADA',
+          eff: '97.4% Weighted Eff.',
+          sw: '< 10 ms Microgrid Lock',
+          warranty: '15–30 Yr Commercial SLA'
+        },
+        offgrid: {
+          nodes: [
+            { title: 'HeliosCore + AeroLock Span', desc: 'High-snow 5400 Pa dual-glass array tilted steep on 2.4 m structural spans to shed mountain winter snow.', spec: '5400 Pa Snow Load Spec' },
+            { title: 'PulseTrack 100A MPPT', desc: '100 Hz dynamic global sweep harvesting up to 30% extra charge under shifting mountain cloud cover.', spec: '99.2% MPPT · 250V DC Max' },
+            { title: 'TerraBank -15°C Rated', desc: 'Rugged DC-coupled LFP cabinet paired with dual DC breakers and automatic standby generator relays.', spec: 'CAN / Modbus RTU Link' },
+            { title: 'Autonomous Cabin Bus', desc: 'Feeds continuous off-grid AC pumps, cold storage, and workshop machinery without utility reliance.', spec: '100% Grid-Independent' }
+          ],
+          arch: 'DC-Coupled 48V Microgrid',
+          eff: '99.2% MPPT Tracking',
+          sw: 'Zero Utility Dependency',
+          warranty: '10–30 Yr Field Coverage'
+        }
+      };
+
+      function applyStack(key) {
+        const s = stacks[key] || stacks.residential;
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-eco-stack') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        s.nodes.forEach((n, idx) => {
+          const num = String(idx + 1);
+          const tEl = stage.querySelector(`[data-eco-title="${num}"]`);
+          const dEl = stage.querySelector(`[data-eco-desc="${num}"]`);
+          const spEl = stage.querySelector(`[data-eco-spec="${num}"]`);
+          if (tEl) tEl.textContent = n.title;
+          if (dEl) dEl.textContent = n.desc;
+          if (spEl) spEl.textContent = n.spec;
+        });
+        const archEl = stage.querySelector('[data-eco-bus-arch]');
+        const effEl = stage.querySelector('[data-eco-bus-eff]');
+        const swEl = stage.querySelector('[data-eco-bus-switch]');
+        const warEl = stage.querySelector('[data-eco-bus-warranty]');
+        if (archEl) archEl.textContent = s.arch;
+        if (effEl) effEl.textContent = s.eff;
+        if (swEl) swEl.textContent = s.sw;
+        if (warEl) warEl.textContent = s.warranty;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyStack(btn.getAttribute('data-eco-stack')));
+      });
+      applyStack('residential');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPreferences();
     initNavigation();
@@ -824,6 +899,7 @@
     initHeroLiveTelemetry();
     initAboutLifecycle();
     initAboutTimeline();
+    initProductsEcosystem();
     initEnergyFlowStage();
     initScrollReveal();
     initCounters();

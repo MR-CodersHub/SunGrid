@@ -184,7 +184,7 @@
   <main id="main-content">
     <section class="page-hero">
       <div class="page-hero__bg" aria-hidden="true">
-        <img src="assets/images/product-panel.webp" alt="" loading="eager">
+        <img src="assets/images/hero-products.webp" alt="" loading="eager">
       </div>
       <div class="container">
         <span class="eyebrow eyebrow--light">Tier-1 Clean Energy Hardware</span>
@@ -193,54 +193,425 @@
       </div>
     </section>
 
+    <!-- 1. HARDWARE CATALOG GRID -->
     <section class="section">
       <div class="container">
-        <div class="filter-bar">
-          <div class="filter-pills" id="products-filters" role="group" aria-label="Filter hardware by category">
-            <button type="button" class="filter-pill is-active" data-filter="All">All Hardware</button>
-            <button type="button" class="filter-pill" data-filter="Solar Panels">Solar Panels</button>
-            <button type="button" class="filter-pill" data-filter="Hybrid Inverters">Inverters</button>
-            <button type="button" class="filter-pill" data-filter="Lithium Batteries">Lithium Batteries</button>
-            <button type="button" class="filter-pill" data-filter="Solar Batteries">Solar Batteries</button>
-            <button type="button" class="filter-pill" data-filter="Mounting Structures">Mounting Structures</button>
-            <button type="button" class="filter-pill" data-filter="Charge Controllers">Charge Controllers</button>
-            <button type="button" class="filter-pill" data-filter="Solar Accessories">Accessories</button>
-          </div>
+        <div class="pr-section-head" data-reveal>
+          <span class="eyebrow">Hardware Catalog</span>
+          <h2 class="pr-section-title">Nine certified hardware systems engineered to interlock.</h2>
+          <p class="pr-section-sub">Filter our complete lineup of bifacial panels, hybrid inverters, cobalt-free LFP batteries, anodized rails, MPPT controllers, and EV wallboxes—select up to 3 units to compare specifications.</p>
+        </div>
 
-          <div class="filter-controls">
-            <div class="search-input-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-              <label for="products-search" class="sr-only">Search hardware</label>
-              <input type="search" id="products-search" placeholder="Search hardware...">
+        <div class="pr-toolbar" data-reveal>
+          <div class="filter-bar">
+            <div class="filter-pills" id="products-filters" role="group" aria-label="Filter hardware by category">
+              <button type="button" class="filter-pill is-active" data-filter="All">All Hardware</button>
+              <button type="button" class="filter-pill" data-filter="Solar Panels">Solar Panels</button>
+              <button type="button" class="filter-pill" data-filter="Hybrid Inverters">Inverters</button>
+              <button type="button" class="filter-pill" data-filter="Lithium Batteries">Lithium Batteries</button>
+              <button type="button" class="filter-pill" data-filter="Solar Batteries">Solar Batteries</button>
+              <button type="button" class="filter-pill" data-filter="Mounting Structures">Mounting Structures</button>
+              <button type="button" class="filter-pill" data-filter="Charge Controllers">Charge Controllers</button>
+              <button type="button" class="filter-pill" data-filter="Solar Accessories">Accessories</button>
             </div>
 
-            <label for="products-sort" class="sr-only">Sort products</label>
-            <select id="products-sort" class="form-select" style="width:auto;padding-block:0.55rem;">
-              <option value="featured">Sort: Featured</option>
-              <option value="efficiency">Highest Efficiency</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
+            <div class="filter-controls">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <label for="products-search" class="sr-only">Search hardware</label>
+                <input type="search" id="products-search" placeholder="Search hardware...">
+              </div>
+
+              <label for="products-sort" class="sr-only">Sort products</label>
+              <select id="products-sort" class="form-select" style="width:auto;padding-block:0.55rem;">
+                <option value="featured">Sort: Featured</option>
+                <option value="efficiency">Highest Efficiency</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pr-count-bar">
+            <span id="products-count" class="pr-count-pill"></span>
+            <span class="pr-hint-chip">Select + Compare on up to 3 SKUs</span>
           </div>
         </div>
 
-        <p id="products-count" style="margin-block-end:1.5rem;font-weight:600;color:var(--text-muted);font-size:0.9rem;"></p>
-
-        <div class="grid grid-3" id="products-grid"></div>
+        <div class="grid grid-3 pr-catalog-grid" id="products-grid"></div>
       </div>
     </section>
 
-    <section class="section section--sage">
+    <!-- 2. UNIFIED HARDWARE ECOSYSTEM ARCHITECTURE -->
+    <section class="section section--surface">
       <div class="container">
-        <div class="cta-banner">
-          <div>
-            <span class="eyebrow eyebrow--light">Full-System Bundling</span>
-            <h2>Need an engineered turnkey bundle?</h2>
-            <p>All SunGrid hardware pairs seamlessly with unified firmware, single-claim warranty protection, and pre-configured switchgear.</p>
+        <div class="pr-section-head" data-reveal>
+          <span class="eyebrow">System Architecture</span>
+          <h2 class="pr-section-title">Unified firmware from roof wafer to EV port.</h2>
+          <p class="pr-section-sub">Switch property profiles to see how SunGrid modules, converters, cobalt-free batteries, and chargers lock into a single orchestrated grid bus.</p>
+        </div>
+
+        <div class="pr-eco-stage" data-pr-ecosystem data-reveal>
+          <div class="vector-stage__grid" aria-hidden="true"></div>
+          <div class="pr-eco-top">
+            <span class="live-pulse">Interactive Hardware Pairing Simulator</span>
+            <div class="pr-eco-tabs" role="group" aria-label="Select property architecture stack">
+              <button type="button" class="pr-eco-tab is-active" data-eco-stack="residential" aria-pressed="true">01 · Residential Stack</button>
+              <button type="button" class="pr-eco-tab" data-eco-stack="commercial" aria-pressed="false">02 · Commercial 3-Phase</button>
+              <button type="button" class="pr-eco-tab" data-eco-stack="offgrid" aria-pressed="false">03 · Off-Grid Microgrid</button>
+            </div>
           </div>
-          <div class="hero-cta-row">
-            <a href="pricing.html" class="btn btn--lime btn--lg">View Turnkey Packages</a>
-            <a href="request-quote.html" class="btn btn--outline-light btn--lg">Request Bulk / Trade Quote</a>
+
+          <div class="pr-eco-chain">
+            <article class="pr-eco-node">
+              <div class="pr-eco-node__head">
+                <span class="pr-eco-node__step">01 · Capture</span>
+                <span class="pr-eco-node__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                </span>
+              </div>
+              <h3 data-eco-title="1">ApexSlate 440W Roof Array</h3>
+              <p data-eco-desc="1">Zero-busbar obsidian shingles mounted flush via AeroLock rails for seamless rooftop architecture.</p>
+              <div class="pr-eco-node__spec" data-eco-spec="1">22.1% Eff · 165 mph Wind</div>
+            </article>
+
+            <article class="pr-eco-node">
+              <div class="pr-eco-node__head">
+                <span class="pr-eco-node__step">02 · Invert</span>
+                <span class="pr-eco-node__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M7 11h10"/></svg>
+                </span>
+              </div>
+              <h3 data-eco-title="2">AuroraPro 12kW Hybrid</h3>
+              <p data-eco-desc="2">Triple-MPPT bi-directional inverter syncing rooftop DC harvest, LFP bank, and home split-phase loads.</p>
+              <div class="pr-eco-node__spec" data-eco-spec="2">98.4% Eff · IP66 Rated</div>
+            </article>
+
+            <article class="pr-eco-node">
+              <div class="pr-eco-node__head">
+                <span class="pr-eco-node__step">03 · Store</span>
+                <span class="pr-eco-node__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4v4h-4z"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+                </span>
+              </div>
+              <h3 data-eco-title="3">VaultCell 15.4 kWh Tower</h3>
+              <p data-eco-desc="3">Blind-mate modular LFP bank expands cleanly from 15.4 to 92.4 kWh with self-heating winter film.</p>
+              <div class="pr-eco-node__spec" data-eco-spec="3">8,000+ Cycles · 100% DoD</div>
+            </article>
+
+            <article class="pr-eco-node">
+              <div class="pr-eco-node__head">
+                <span class="pr-eco-node__step">04 · Dispatch</span>
+                <span class="pr-eco-node__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+              </div>
+              <h3 data-eco-title="4">GridLink 22kW EV + UPS</h3>
+              <p data-eco-desc="4">Routes excess afternoon PV directly into electric vehicles while guarding essential panels below 10ms.</p>
+              <div class="pr-eco-node__spec" data-eco-spec="4">Dynamic 1A Solar Divert</div>
+            </article>
+          </div>
+
+          <div class="pr-eco-bus">
+            <div class="pr-eco-bus__item">
+              <span class="pr-eco-bus__lbl">Grid Topology</span>
+              <strong class="pr-eco-bus__val" data-eco-bus-arch>Split-Phase 120/240V AC</strong>
+            </div>
+            <div class="pr-eco-bus__item">
+              <span class="pr-eco-bus__lbl">Peak System Efficiency</span>
+              <strong class="pr-eco-bus__val" data-eco-bus-eff>96.8% Ecosystem Eff.</strong>
+            </div>
+            <div class="pr-eco-bus__item">
+              <span class="pr-eco-bus__lbl">Backup Response</span>
+              <strong class="pr-eco-bus__val" data-eco-bus-switch>&lt; 10 ms Blackout Lock</strong>
+            </div>
+            <div class="pr-eco-bus__item">
+              <span class="pr-eco-bus__lbl">Protection Coverage</span>
+              <strong class="pr-eco-bus__val" data-eco-bus-warranty>25–30 Yr Unified Claim</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VERIFIED HARDWARE PHYSICS & TIER MATRIX -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="pr-section-head" data-reveal>
+          <span class="eyebrow eyebrow--light">Verified Hardware Physics</span>
+          <h2 class="pr-section-title">Rated for hurricane uplift, desert heat &amp; zero thermal runaway.</h2>
+          <p class="pr-section-sub">Every SunGrid SKU undergoes third-party wind-tunnel uplift verification, thermal containment certification, and accelerated hail impact testing.</p>
+        </div>
+
+        <div class="pr-bench-grid">
+          <div class="pr-bench-card" data-reveal="zoom" data-tilt-card>
+            <div class="pr-bench-card__top">
+              <span class="pr-bench-card__tag">Silicon Harvest</span>
+              <span class="pr-bench-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+              </span>
+            </div>
+            <span class="pr-bench-card__val tabular" data-count-to="22.8" data-decimals="1" data-suffix="%">22.8%</span>
+            <span class="pr-bench-card__lbl">TOPCon Conversion Peak</span>
+            <span class="pr-bench-card__desc">Zero light-induced degradation N-Type wafer with +25% rear albedo gain.</span>
+            <span class="pr-bench-bar"><span class="pr-bench-bar__fill" style="--pr-pct:92%;"></span></span>
+          </div>
+
+          <div class="pr-bench-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="pr-bench-card__top">
+              <span class="pr-bench-card__tag">Power Electronics</span>
+              <span class="pr-bench-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+            </div>
+            <span class="pr-bench-card__val tabular" data-count-to="98.7" data-decimals="1" data-suffix="%">98.7%</span>
+            <span class="pr-bench-card__lbl">3-Phase Peak Efficiency</span>
+            <span class="pr-bench-card__desc">Multi-MPPT conversion paired with sub-10 ms autonomous UPS grid lock.</span>
+            <span class="pr-bench-bar"><span class="pr-bench-bar__fill" style="--pr-pct:98%;"></span></span>
+          </div>
+
+          <div class="pr-bench-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="pr-bench-card__top">
+              <span class="pr-bench-card__tag">Cobalt-Free Storage</span>
+              <span class="pr-bench-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4v4h-4z"/><path d="M12 11v6"/></svg>
+              </span>
+            </div>
+            <span class="pr-bench-card__val tabular" data-count-to="8000" data-suffix="+">8,000+</span>
+            <span class="pr-bench-card__lbl">Deep LFP Charge Cycles</span>
+            <span class="pr-bench-card__desc">UL 9540 thermal propagation certified prismatic cells for 15+ years.</span>
+            <span class="pr-bench-bar"><span class="pr-bench-bar__fill" style="--pr-pct:89%;"></span></span>
+          </div>
+
+          <div class="pr-bench-card" data-reveal="zoom" data-delay="3" data-tilt-card>
+            <div class="pr-bench-card__top">
+              <span class="pr-bench-card__tag">Structural Frame</span>
+              <span class="pr-bench-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+            </div>
+            <span class="pr-bench-card__val tabular" data-count-to="165" data-suffix=" mph">165 mph</span>
+            <span class="pr-bench-card__lbl">Coastal Wind Uplift Spec</span>
+            <span class="pr-bench-card__desc">Anodized 6005-T6 aluminum racking with marine stainless bonding.</span>
+            <span class="pr-bench-bar"><span class="pr-bench-bar__fill" style="--pr-pct:94%;"></span></span>
+          </div>
+        </div>
+
+        <!-- Head-to-Head Tier Comparison Tabs -->
+        <div class="pr-tier-shell" data-tab-group data-reveal>
+          <div class="pr-tier-header">
+            <div>
+              <span class="badge badge--dark">Side-by-Side Lineup Guide</span>
+              <h3 style="margin-block-start:0.55rem;color:var(--sg-cloud);">Choose the right tier for your deployment</h3>
+            </div>
+            <div class="pr-tier-tabs" role="tablist" aria-label="Hardware Category Tier Comparison">
+              <button type="button" class="pr-tier-btn is-active" data-tab-target="panels" role="tab" aria-selected="true">Solar Panels</button>
+              <button type="button" class="pr-tier-btn" data-tab-target="inverters" role="tab" aria-selected="false">Hybrid Inverters</button>
+              <button type="button" class="pr-tier-btn" data-tab-target="storage" role="tab" aria-selected="false">LFP Batteries</button>
+            </div>
+          </div>
+
+          <div class="pr-tier-panel is-active" data-tab-panel="panels">
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Residential Stealth</span>
+                <span class="text-lime tabular" style="font-weight:800;">$295 / module</span>
+              </div>
+              <h3>ApexSlate 440W Architectural</h3>
+              <p>Zero-busbar back-contact shingled cells crafted for dark matte residential rooflines where aesthetics matter most.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Output / Eff.</span><strong class="pr-tier-spec-val">440 Wp · 22.1%</strong></div>
+                <div><span class="pr-tier-spec-lbl">Warranty</span><strong class="pr-tier-spec-val">25-Yr Product</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">Best for custom pitched roofs</span>
+                <a href="product-details.html?id=apex-440-shingle" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Flagship Commercial</span>
+                <span class="text-lime tabular" style="font-weight:800;">$345 / module</span>
+              </div>
+              <h3>HeliosCore 580W N-Type Bifacial</h3>
+              <p>Dual-glass 2.0mm tempered TOPCon flagship harvesting reflected light from white roofs, carports, and snow.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Output / Eff.</span><strong class="pr-tier-spec-val">580 Wp · 22.8%</strong></div>
+                <div><span class="pr-tier-spec-lbl">Warranty</span><strong class="pr-tier-spec-val">30-Yr 87.4% Linear</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">Best for high-yield rooftops &amp; agrivoltaics</span>
+                <a href="product-details.html?id=helios-580-nt" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="pr-tier-panel" data-tab-panel="inverters">
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Split / 3-Phase Home</span>
+                <span class="text-lime tabular" style="font-weight:800;">$3,290 / unit</span>
+              </div>
+              <h3>AuroraPro 12kW Hybrid Inverter</h3>
+              <p>Silent fanless IP66 hybrid controller with 3 independent MPPTs, TOU tariff AI, and generator integration.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Max AC / PV</span><strong class="pr-tier-spec-val">12 kW / 18 kW DC</strong></div>
+                <div><span class="pr-tier-spec-lbl">Conversion</span><strong class="pr-tier-spec-val">98.4% Peak Eff.</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">Zero-export CT sensing built in</span>
+                <a href="product-details.html?id=aurorapro-12k" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Commercial 480V Fleet</span>
+                <span class="text-lime tabular" style="font-weight:800;">$5,640 / unit</span>
+              </div>
+              <h3>AuroraGrid 30kW Commercial Inverter</h3>
+              <p>Quad-MPPT 400V/480V converter built for cold-storage plants, logistics depots, and microgrid black-start recovery.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Max AC / PV</span><strong class="pr-tier-spec-val">30 kW / 45 kW DC</strong></div>
+                <div><span class="pr-tier-spec-lbl">Conversion</span><strong class="pr-tier-spec-val">98.7% Peak Eff.</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">AFCI + Type II surge standard</span>
+                <a href="product-details.html?id=auroragrid-30k" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="pr-tier-panel" data-tab-panel="storage">
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Modular Home Stack</span>
+                <span class="text-lime tabular" style="font-weight:800;">$6,850 / stack</span>
+              </div>
+              <h3>VaultCell 15.4 kWh Lithium Tower</h3>
+              <p>Blind-mate architectural IP65 tower stackable to 92.4 kWh with integrated cold-weather self-heating down to -20°C.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Round-Trip / Cycles</span><strong class="pr-tier-spec-val">96.5% · 8,000+</strong></div>
+                <div><span class="pr-tier-spec-lbl">Warranty</span><strong class="pr-tier-spec-val">15-Yr / 45 MWh</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">100% Depth of Discharge rated</span>
+                <a href="product-details.html?id=vaultcell-15lfp" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+
+            <article class="pr-tier-card">
+              <div class="pr-tier-card__top">
+                <span class="badge badge--dark">Industrial 48V Rack</span>
+                <span class="text-lime tabular" style="font-weight:800;">$4,480 / rack</span>
+              </div>
+              <h3>TerraBank 48V Commercial Battery</h3>
+              <p>Heavy-duty steel 19-inch cabinet built for 15 kW inductive motor surges, telecom relays, and off-grid microgrids.</p>
+              <div class="pr-tier-specs">
+                <div><span class="pr-tier-spec-lbl">Surge / Interface</span><strong class="pr-tier-spec-val">15 kW · CAN/Modbus</strong></div>
+                <div><span class="pr-tier-spec-lbl">Warranty</span><strong class="pr-tier-spec-val">10-Yr Heavy Duty</strong></div>
+              </div>
+              <div class="pr-tier-card__foot">
+                <span style="font-size:0.8rem;color:var(--text-inverse-muted);">Hot-swappable service trays</span>
+                <a href="product-details.html?id=terrabank-48v" class="btn btn--lime btn--sm">Inspect SKU</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOGISTICS, DEPOT DISPATCH & WARRANTY ASSURANCE -->
+    <section class="section">
+      <div class="container">
+        <div class="pr-section-head" data-reveal>
+          <span class="eyebrow">Logistics &amp; Trade Assurance</span>
+          <h2 class="pr-section-title">Direct pallet dispatch, PE submittals &amp; single-claim protection.</h2>
+          <p class="pr-section-sub">Engineered to eliminate job-site delays with pre-matched hardware bundles, PE structural letters, and single-portal technical support.</p>
+        </div>
+
+        <div class="pr-assurance-grid">
+          <article class="pr-assurance-card" data-reveal="zoom" data-tilt-card>
+            <div class="pr-assurance-card__top">
+              <span class="badge">01 · Logistics</span>
+              <span class="pr-assurance-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>
+            </div>
+            <h3>48-Hour Regional Depot Dispatch</h3>
+            <p>Pre-matched modules, pre-crimped MC4-Evo2 home runs, and AeroLock hardware ship together in serialized job-ready pallets from San Francisco, Austin, or Munich.</p>
+            <div class="pr-assurance-card__foot">
+              <span>Lead Time</span>
+              <span>Same-Week Site Delivery</span>
+            </div>
+          </article>
+
+          <article class="pr-assurance-card" data-reveal="zoom" data-delay="1" data-tilt-card>
+            <div class="pr-assurance-card__top">
+              <span class="badge badge--gold">02 · Warranty</span>
+              <span class="pr-assurance-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3>Single-Claim Unified Protection</h3>
+            <p>One manufacturer warranty covers cells, inverters, LFP chemistry, and structural frames—zero finger-pointing between separate OEM portals if field RMA service is needed.</p>
+            <div class="pr-assurance-card__foot">
+              <span>Coverage</span>
+              <span>Up to 30-Yr Output SLA</span>
+            </div>
+          </article>
+
+          <article class="pr-assurance-card" data-reveal="zoom" data-delay="2" data-tilt-card>
+            <div class="pr-assurance-card__top">
+              <span class="badge">03 · Engineering</span>
+              <span class="pr-assurance-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+            </div>
+            <h3>Instant PE &amp; Permit Submittals</h3>
+            <p>Every SKU includes CAD structural spans, NEC 690.12 rapid-shutdown documentation, UL 9540 spacing guides, and single-line schematics ready for utility AHJ approval.</p>
+            <div class="pr-assurance-card__foot">
+              <span>Documentation</span>
+              <span>CAD + UL Submittal Ready</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TURNKEY BUNDLING CTA -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="pr-cta-shell" data-reveal>
+          <canvas class="solar-canvas" aria-hidden="true"></canvas>
+          <div class="pr-cta-inner">
+            <span class="eyebrow eyebrow--light">Full-System Bundling</span>
+            <h2>Need an engineered turnkey solar &amp; storage bundle?</h2>
+            <p>All SunGrid hardware pairs seamlessly with unified firmware, single-claim warranty protection, contractor pallet volume tiers, and pre-configured switchgear.</p>
+            <div class="pr-cta-actions">
+              <a href="pricing.html" class="btn btn--lime btn--lg">
+                View Turnkey Packages
+                <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="request-quote.html" class="btn btn--outline-light btn--lg">Request Bulk / Trade Quote</a>
+              <a href="energy-calculator.html" class="btn btn--outline-light btn--lg">Size Your System ROI</a>
+            </div>
+          </div>
+
+          <div class="pr-cta-metrics">
+            <div class="pr-cta-metric">
+              <span class="pr-cta-metric__val">9 Interlocking SKUs</span>
+              <span class="pr-cta-metric__lbl">Tested under unified CAN bus telemetry</span>
+            </div>
+            <div class="pr-cta-metric">
+              <span class="pr-cta-metric__val">Trade &amp; Volume Tiers</span>
+              <span class="pr-cta-metric__lbl">Dedicated contractor &amp; EPC pricing</span>
+            </div>
+            <div class="pr-cta-metric">
+              <span class="pr-cta-metric__val">48-Hr Hub Dispatch</span>
+              <span class="pr-cta-metric__lbl">San Francisco · Austin · Munich stock</span>
+            </div>
           </div>
         </div>
       </div>

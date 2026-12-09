@@ -285,6 +285,41 @@
         'Weight': '20.5 kg',
         'Warranty': '25-Year Product & Output'
       }
+    },
+    {
+      id: 'auroragrid-30k',
+      name: 'AuroraGrid 30kW Commercial Inverter',
+      category: 'Hybrid Inverters',
+      price: 5640,
+      efficiency: 98.7,
+      powerWatts: 30000,
+      warranty: '15-Year Commercial SLA',
+      image: 'assets/images/solution-hybrid.webp',
+      gallery: [
+        'assets/images/solution-hybrid.webp',
+        'assets/images/product-inverter.webp',
+        'assets/images/solution-commercial.webp',
+        'assets/images/process-commissioning.webp'
+      ],
+      badge: '98.7% 3-Phase',
+      summary: 'High-voltage three-phase string and LFP battery converter built for commercial rooftops, logistics depots, and microgrid black-start resilience.',
+      compatibility: ['TerraBank 48V / HV Clusters', 'HeliosCore 580W', 'SunGrid SCADA'],
+      features: [
+        '4 independent dual-string MPPT inputs handle complex multi-zone commercial roofs',
+        'Built-in Type II AC/DC surge suppression & arc-fault circuit interruption (AFCI)',
+        'Zero-latency black-start capability forms islanded 480V three-phase grids',
+        'IP66 marine-grade die-cast enclosure engineered for rooftop ambient heat'
+      ],
+      specs: {
+        'Rated AC Output': '30,000 W (400V / 480V 3-Phase)',
+        'Max PV Input Power': '45,000 W DC',
+        'Max Efficiency': '98.7% (98.2% Euro)',
+        'MPPT Channels': '4 Independent Dual-String',
+        'Backup Transfer': '< 10 ms Microgrid Sync',
+        'Enclosure': 'IP66 / C5M Coastal',
+        'Dimensions': '640 × 520 × 245 mm',
+        'Warranty': '15-Year Commercial Fleet SLA'
+      }
     }
   ];
 
