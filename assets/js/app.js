@@ -127,7 +127,7 @@
   function initCardSpotlights() {
     if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card');
+      const card = e.target.closest('.card, .bento-card, .h1-stat-card, .h1-bento-card, .h1-project-hero, .h1-sustain-item, .h2-panel-shell, .h2-hw-card, .h2-proposal-card, .h2-briefing-card, .ab-kpi-card, .ab-compass-card, .ab-tl-card, .ab-team-card, .ab-cred-card');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -723,6 +723,95 @@
     }, 2400);
   }
 
+  function initAboutLifecycle() {
+    document.querySelectorAll('[data-ab-lifecycle]').forEach((stage) => {
+      const buttons = stage.querySelectorAll('[data-lc-phase]');
+      const nodes = stage.querySelectorAll('[data-lc-node]');
+      const titleEl = stage.querySelector('[data-lc-title]');
+      const descEl = stage.querySelector('[data-lc-desc]');
+      const centerVal = stage.querySelector('[data-lc-center-val]');
+      const centerLbl = stage.querySelector('[data-lc-center-lbl]');
+
+      const phases = {
+        payback: {
+          title: 'Energy Payback in Under 14 Months.',
+          desc: 'Our modules generate more clean electricity in their first 14 months than required for raw silicon refining, lamination, shipping, and closed-loop recycling.',
+          val: '14 Mo',
+          lbl: 'ENERGY PAYBACK',
+          node: '1'
+        },
+        roi: {
+          title: '30+ Years of 25x Net-Zero Output.',
+          desc: 'Zero-busbar N-Type cell architecture resists thermal micro-cracking and moisture ingress to sustain high energy yield past year 30 across global climates.',
+          val: '25x',
+          lbl: 'NET ENERGY ROI',
+          node: '2'
+        },
+        recycle: {
+          title: '98.5% Closed-Loop Silicon & Aluminum.',
+          desc: 'At end-of-service, ultra-clear solar glass, marine aluminum rails, silver traces, and purified silicon wafers re-enter low-carbon domestic manufacturing loops.',
+          val: '98.5%',
+          lbl: 'RECOVERABLE MASS',
+          node: '3'
+        }
+      };
+
+      function selectPhase(key) {
+        const data = phases[key] || phases.payback;
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-lc-phase') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        nodes.forEach((node) => {
+          const active = node.getAttribute('data-lc-node') === data.node;
+          node.classList.toggle('is-active', active);
+          node.style.opacity = active ? '1' : '0.45';
+        });
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.desc;
+        if (centerVal) centerVal.textContent = data.val;
+        if (centerLbl) centerLbl.textContent = data.lbl;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => selectPhase(btn.getAttribute('data-lc-phase')));
+      });
+      selectPhase('payback');
+    });
+  }
+
+  function initAboutTimeline() {
+    document.querySelectorAll('[data-ab-timeline]').forEach((root) => {
+      const filters = root.querySelectorAll('[data-tl-filter]');
+      const items = root.querySelectorAll('[data-tl-item]');
+
+      function applyFilter(era) {
+        filters.forEach((btn) => {
+          const active = btn.getAttribute('data-tl-filter') === era;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        let visibleIndex = 0;
+        items.forEach((item) => {
+          const matches = era === 'all' || item.getAttribute('data-era') === era;
+          item.classList.toggle('is-hidden', !matches);
+          if (matches) {
+            item.setAttribute('data-tl-side', visibleIndex % 2 === 0 ? 'start' : 'end');
+            item.classList.add('is-visible');
+            visibleIndex += 1;
+          }
+        });
+      }
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-tl-filter')));
+      });
+      applyFilter('all');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initPreferences();
     initNavigation();
@@ -733,6 +822,8 @@
     initMagneticButtons();
     initHeroSlider();
     initHeroLiveTelemetry();
+    initAboutLifecycle();
+    initAboutTimeline();
     initEnergyFlowStage();
     initScrollReveal();
     initCounters();
