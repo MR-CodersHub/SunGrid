@@ -82,7 +82,8 @@
         .join('');
     }
 
-    document.getElementById('pd-breadcrumb').textContent = product.name;
+    const pdBreadcrumb = document.getElementById('pd-breadcrumb');
+    if (pdBreadcrumb) pdBreadcrumb.textContent = product.name;
     document.getElementById('pd-category').textContent = product.category;
     document.getElementById('pd-badge').textContent = product.badge;
     document.getElementById('pd-title').textContent = product.name;
@@ -162,7 +163,8 @@
         .join('');
     }
 
-    document.getElementById('sd-breadcrumb').textContent = sol.title;
+    const sdBreadcrumb = document.getElementById('sd-breadcrumb');
+    if (sdBreadcrumb) sdBreadcrumb.textContent = sol.title;
     document.getElementById('sd-category').textContent = sol.category;
     document.getElementById('sd-title').textContent = sol.title;
     document.getElementById('sd-tagline').textContent = sol.tagline;
@@ -212,7 +214,8 @@
         .join('');
     }
 
-    document.getElementById('pjd-breadcrumb').textContent = proj.title;
+    const pjdBreadcrumb = document.getElementById('pjd-breadcrumb');
+    if (pjdBreadcrumb) pjdBreadcrumb.textContent = proj.title;
     document.getElementById('pjd-category').textContent = proj.category;
     document.getElementById('pjd-title').textContent = proj.title;
     document.getElementById('pjd-summary').textContent = proj.summary;
@@ -269,7 +272,8 @@
 
     document.title = `${article.title} | SunGrid Insights`;
 
-    document.getElementById('bd-breadcrumb').textContent = article.category;
+    const bdBreadcrumb = document.getElementById('bd-breadcrumb');
+    if (bdBreadcrumb) bdBreadcrumb.textContent = article.category;
     document.getElementById('bd-category').textContent = article.category;
     document.getElementById('bd-title').textContent = article.title;
     document.getElementById('bd-date').textContent = article.date;

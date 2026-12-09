@@ -60,20 +60,8 @@
         <a href="home-2.html" class="nav-link">Home 2</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="products.html" class="nav-link">Products</a>
-        <a href="solution-details.html" class="nav-link">Services</a>
-
-        <div class="nav-item">
-          <a href="solutions.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
-            Solar Solutions
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </a>
-          <div class="nav-dropdown">
-            <a href="energy-calculator.html" class="nav-dropdown__link">
-              <span class="nav-dropdown__title">Energy Calculator</span>
-              <span class="nav-dropdown__desc">Estimate kW sizing, savings &amp; payback</span>
-            </a>
-          </div>
-        </div>
+        <a href="solutions.html" class="nav-link">Solar Solutions</a>
+        <a href="energy-calculator.html" class="nav-link">Energy Calculator</a>
 
         <div class="nav-item">
           <a href="projects.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
@@ -164,18 +152,11 @@
         <a href="home-2.html">Home 2</a>
         <a href="about.html">About</a>
         <a href="products.html">Products</a>
-        <a href="solution-details.html">Services</a>
+        <a href="solutions.html">Solar Solutions</a>
+        <a href="energy-calculator.html">Energy Calculator</a>
         <a href="pricing.html">Pricing</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
-      </div>
-    </div>
-
-    <div class="mobile-nav-group">
-      <button type="button" class="mobile-nav-trigger" aria-expanded="false">Solar Solutions <span>+</span></button>
-      <div class="mobile-nav-sub">
-        <a href="solutions.html">Solar Solutions</a>
-        <a href="energy-calculator.html">Energy Calculator</a>
       </div>
     </div>
 
@@ -203,53 +184,130 @@
   <main id="main-content">
     <!-- SPLIT COMMAND HERO -->
     <section class="hero-split">
+      <div class="hero-split__ambient" aria-hidden="true"></div>
       <div class="container hero-split__grid">
-        <div data-reveal>
-          <span class="eyebrow">Intelligent Microgrid Platform</span>
-          <h1>Autonomous Clean Power From Roof to Grid Scale.</h1>
-          <p class="lead" style="margin-block:1.25rem 1.75rem;">
-            SunGrid pairs bifacial N-Type silicon engineering with AI-orchestrated battery storage—transforming sunlight into resilient, sub-$0.05/kWh energy independence.
+        <div class="hero-split__copy">
+          <span class="eyebrow hero-split-anim" style="--s-i:0;">Intelligent Microgrid Platform</span>
+          <h1 class="hero-split__title hero-split-anim" style="--s-i:1;">
+            <span class="hero-title__line">Autonomous Power</span>
+            <span class="hero-title__line">From Rooftop to</span>
+            <span class="hero-title__line text-gradient">Grid Scale.</span>
+          </h1>
+          <p class="hero-split__lead hero-split-anim" style="--s-i:2;">
+            SunGrid pairs bifacial N-Type silicon engineering with AI-orchestrated LFP storage—turning sunlight into resilient, sub-$0.05/kWh independence.
           </p>
 
-          <div class="spec-list" style="margin-block-end:2rem;">
-            <span class="badge">Residential 6–24 kW</span>
-            <span class="badge badge--gold">Commercial 50 kW–1.5 MW</span>
-            <span class="badge">Utility 10–100+ MW</span>
-          </div>
-
-          <div class="hero-cta-row">
-            <a href="energy-calculator.html" class="btn btn--primary btn--lg">
+          <div class="hero-cta-row hero-split-anim" style="--s-i:3;">
+            <a href="energy-calculator.html" class="btn btn--primary">
               Launch Energy Calculator
               <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a href="products.html" class="btn btn--outline btn--lg">Explore Hardware</a>
+            <a href="products.html" class="btn btn--outline">Explore Hardware</a>
           </div>
 
-          <div class="stats-band" style="margin-block-start:2.5rem;grid-template-columns:repeat(3,1fr);padding:1.35rem;">
-            <div class="stat-item">
-              <span class="stat-item__value tabular" style="font-size:1.75rem;" data-count-to="684" data-suffix=" GWh">684 GWh</span>
-              <span class="stat-item__label">Clean Harvested</span>
+          <div class="hero-stat-cards hero-split-anim" style="--s-i:4;">
+            <div class="hero-stat-card">
+              <div class="hero-stat-card__top">
+                <span class="hero-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </span>
+                <span class="hero-stat-card__tag">Fleet Total</span>
+              </div>
+              <strong class="hero-stat-card__val tabular" data-count-to="684" data-suffix=" GWh">684 GWh</strong>
+              <span class="hero-stat-card__label">Clean Harvested</span>
+              <span class="hero-stat-card__bar" aria-hidden="true"><span style="--w:88%;"></span></span>
             </div>
-            <div class="stat-item">
-              <span class="stat-item__value tabular" style="font-size:1.75rem;" data-count-to="22.8" data-decimals="1" data-suffix="%">22.8%</span>
-              <span class="stat-item__label">Cell Efficiency</span>
+
+            <div class="hero-stat-card hero-stat-card--accent">
+              <div class="hero-stat-card__top">
+                <span class="hero-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="hero-stat-card__tag">N-Type</span>
+              </div>
+              <strong class="hero-stat-card__val tabular" data-count-to="22.8" data-decimals="1" data-suffix="%">22.8%</strong>
+              <span class="hero-stat-card__label">Cell Efficiency</span>
+              <span class="hero-stat-card__bar" aria-hidden="true"><span style="--w:94%;"></span></span>
             </div>
-            <div class="stat-item">
-              <span class="stat-item__value tabular" style="font-size:1.75rem;" data-count-to="14" data-suffix=" ms">&lt;10 ms</span>
-              <span class="stat-item__label">UPS Switchover</span>
+
+            <div class="hero-stat-card">
+              <div class="hero-stat-card__top">
+                <span class="hero-stat-card__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span class="hero-stat-card__tag hero-stat-card__tag--live">Instant</span>
+              </div>
+              <strong class="hero-stat-card__val tabular">&lt; 10 ms</strong>
+              <span class="hero-stat-card__label">UPS Switchover</span>
+              <span class="hero-stat-card__bar" aria-hidden="true"><span style="--w:96%;"></span></span>
             </div>
           </div>
         </div>
 
-        <div class="hero-split__visual" data-reveal data-delay="1">
-          <div class="lidar-sweep-line" aria-hidden="true"></div>
-          <img src="assets/images/hero-home2.webp" alt="SunGrid utility-scale solar array and modular battery microgrid pavilion at twilight dawn" width="1200" height="1260">
-          <div class="hero-split__floating">
-            <div>
-              <span class="live-pulse">SunGrid OS 4.0 Telemetry</span>
-              <strong style="display:block;margin-block-start:0.25rem;font-family:var(--font-heading);font-size:1.15rem;">4.28 MW Active Microgrid Output</strong>
+        <div class="hero-split__stage hero-split-anim" style="--s-i:2;">
+          <svg class="hero-split__orbit" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+            <circle cx="150" cy="150" r="142" stroke="currentColor" stroke-width="1" stroke-dasharray="6 9" class="anim-spin-slow"/>
+            <circle cx="150" cy="150" r="108" stroke="#F2B84B" stroke-width="1" stroke-dasharray="3 10" opacity="0.55" class="anim-spin-reverse"/>
+          </svg>
+
+          <div class="hero-split__visual tilt-card" data-tilt-card>
+            <div class="lidar-sweep-line" aria-hidden="true"></div>
+            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+            <img src="assets/images/hero-home2.webp" alt="SunGrid utility-scale solar array and modular battery microgrid pavilion at twilight dawn" width="1600" height="900">
+
+            <div class="hero-hud-top">
+              <span class="live-pulse">SunGrid OS 4.0</span>
+              <span class="badge badge--dark tabular">99.4% SLA</span>
             </div>
-            <a href="solution-details.html?solution=hybrid" class="btn btn--lime btn--sm">Inspect Architecture</a>
+
+            <div class="hero-split__floating">
+              <div class="hero-split__floating-meta">
+                <span class="hero-split__floating-lbl">Active Microgrid Output</span>
+                <div class="hero-split__floating-row">
+                  <strong id="home2-live-mw" class="tabular text-lime">4.28 MW</strong>
+                  <svg width="78" height="22" viewBox="0 0 78 22" fill="none" aria-hidden="true">
+                    <path d="M2 17 C 14 17, 18 5, 30 10 C 42 15, 50 4, 62 7 C 69 9, 73 4, 76 3" stroke="#B6D957" stroke-width="2" stroke-linecap="round" class="anim-flow-slow"/>
+                  </svg>
+                </div>
+              </div>
+              <a href="solution-details.html?solution=hybrid" class="btn btn--lime btn--sm">Inspect Architecture</a>
+            </div>
+          </div>
+
+          <div class="hero-hud-dock">
+            <div class="hud-widget">
+              <div class="hud-widget__head">
+                <span>Solar + LFP Mix</span>
+                <strong class="tabular">74% Direct</strong>
+              </div>
+              <div class="hud-widget__visual" aria-hidden="true">
+                <div class="hud-mix-bar">
+                  <span class="hud-mix-bar__solar"></span>
+                  <span class="hud-mix-bar__lfp"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-widget">
+              <div class="hud-widget__head">
+                <span>Grid Sync Lock</span>
+                <strong class="tabular text-accent">60.00 Hz</strong>
+              </div>
+              <div class="hud-widget__visual" aria-hidden="true">
+                <div class="hud-eq">
+                  <span style="--eq-d:0s;"></span>
+                  <span style="--eq-d:0.2s;"></span>
+                  <span style="--eq-d:0.4s;"></span>
+                  <span style="--eq-d:0.15s;"></span>
+                  <span style="--eq-d:0.35s;"></span>
+                  <span style="--eq-d:0.55s;"></span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -590,8 +648,8 @@
             <li><a href="home-2.html">Home 2</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="products.html">Products</a></li>
-            <li><a href="solution-details.html">Services</a></li>
             <li><a href="solutions.html">Solar Solutions</a></li>
+            <li><a href="energy-calculator.html">Energy Calculator</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>

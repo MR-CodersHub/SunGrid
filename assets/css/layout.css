@@ -125,12 +125,12 @@
 }
 
 .header-inner {
-  width: min(100% - (var(--gutter) * 1.5), var(--container-max));
+  width: min(100% - clamp(1.25rem, 2.2vw, 2.5rem), var(--container-max));
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(0.55rem, 1vw, 1rem);
+  gap: clamp(0.45rem, 0.8vw, 0.9rem);
 }
 
 /* Brand Logo */
@@ -271,8 +271,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.22rem;
-  padding: 0.44rem clamp(0.36rem, 0.45vw, 0.54rem);
-  font-size: clamp(0.78rem, 0.45vw + 0.45rem, 0.855rem);
+  padding: 0.42rem clamp(0.32rem, 0.42vw, 0.48rem);
+  font-size: clamp(0.76rem, 0.36vw + 0.48rem, 0.84rem);
   font-weight: 600;
   color: var(--text-secondary);
   border-radius: var(--radius-pill);
@@ -434,6 +434,15 @@
   align-items: center;
   justify-content: center;
   color: var(--text-primary);
+}
+
+@media (max-width: 1360px) {
+  .site-header .header-cta {
+    padding-inline: 0.85rem;
+  }
+  .site-header .brand__name {
+    font-size: 1.12rem;
+  }
 }
 
 @media (max-width: 1219px) {

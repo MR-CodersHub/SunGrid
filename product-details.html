@@ -60,20 +60,8 @@
         <a href="home-2.html" class="nav-link">Home 2</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="products.html" class="nav-link">Products</a>
-        <a href="solution-details.html" class="nav-link">Services</a>
-
-        <div class="nav-item">
-          <a href="solutions.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
-            Solar Solutions
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </a>
-          <div class="nav-dropdown">
-            <a href="energy-calculator.html" class="nav-dropdown__link">
-              <span class="nav-dropdown__title">Energy Calculator</span>
-              <span class="nav-dropdown__desc">Estimate kW sizing, savings &amp; payback</span>
-            </a>
-          </div>
-        </div>
+        <a href="solutions.html" class="nav-link">Solar Solutions</a>
+        <a href="energy-calculator.html" class="nav-link">Energy Calculator</a>
 
         <div class="nav-item">
           <a href="projects.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
@@ -164,18 +152,11 @@
         <a href="home-2.html">Home 2</a>
         <a href="about.html">About</a>
         <a href="products.html">Products</a>
-        <a href="solution-details.html">Services</a>
+        <a href="solutions.html">Solar Solutions</a>
+        <a href="energy-calculator.html">Energy Calculator</a>
         <a href="pricing.html">Pricing</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
-      </div>
-    </div>
-
-    <div class="mobile-nav-group">
-      <button type="button" class="mobile-nav-trigger" aria-expanded="false">Solar Solutions <span>+</span></button>
-      <div class="mobile-nav-sub">
-        <a href="solutions.html">Solar Solutions</a>
-        <a href="energy-calculator.html">Energy Calculator</a>
       </div>
     </div>
 
@@ -202,14 +183,19 @@
 
   <main id="main-content">
     <div id="product-detail-root">
+      <section class="page-hero">
+        <div class="page-hero__bg" aria-hidden="true">
+          <img src="assets/images/product-panel.webp" alt="" loading="eager">
+        </div>
+        <div class="container">
+          <span class="eyebrow eyebrow--light" id="pd-category">Solar Panels</span>
+          <h1 id="pd-title">HeliosCore 580W N-Type Bifacial</h1>
+          <p id="pd-summary"></p>
+        </div>
+      </section>
+
       <section class="section" style="padding-block: clamp(2.25rem, 4vw, 3.5rem);">
         <div class="container">
-          <nav style="display:flex;gap:0.5rem;font-size:0.86rem;color:var(--text-muted);margin-block-end:1.5rem;" aria-label="Breadcrumb">
-            <a href="index.html">Home</a> <span>/</span>
-            <a href="products.html">Products</a> <span>/</span>
-            <span id="pd-breadcrumb" style="color:var(--text-primary);font-weight:600;">Product Details</span>
-          </nav>
-
           <!-- Product Quick Switcher -->
           <div class="filter-bar" style="padding:0.85rem 1.15rem;">
             <span style="font-family:var(--font-heading);font-size:0.86rem;font-weight:700;">Inspect Hardware:</span>
@@ -230,14 +216,12 @@
 
             <!-- Right: Overview & CTAs -->
             <div>
-              <div class="spec-list" style="margin-block-end:0.85rem;">
-                <span class="badge" id="pd-category">Solar Panels</span>
+              <div class="spec-list" style="margin-block-end:1rem;">
                 <span class="badge badge--gold" id="pd-badge">Flagship Module</span>
                 <span class="badge tabular" id="pd-efficiency">22.8% Efficiency</span>
               </div>
 
-              <h1 id="pd-title" style="font-size:clamp(2rem, 3.4vw, 2.85rem);">HeliosCore 580W N-Type Bifacial</h1>
-              <p class="lead" id="pd-summary" style="margin-block:1rem 1.5rem;"></p>
+              <h2 style="font-size:clamp(1.65rem, 2.8vw, 2.15rem);margin-block-end:1.25rem;">Hardware Specifications &amp; Sizing</h2>
 
               <div class="stats-band" style="grid-template-columns:repeat(2,1fr);padding:1.2rem;margin-block-end:1.5rem;">
                 <div class="stat-item">
@@ -349,8 +333,8 @@
             <li><a href="home-2.html">Home 2</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="products.html">Products</a></li>
-            <li><a href="solution-details.html">Services</a></li>
             <li><a href="solutions.html">Solar Solutions</a></li>
+            <li><a href="energy-calculator.html">Energy Calculator</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>

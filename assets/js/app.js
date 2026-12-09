@@ -704,7 +704,8 @@
     const channels = [
       { el: document.getElementById('hero-live-kw'), values: ['14.2 kW', '14.4 kW', '14.3 kW', '14.6 kW', '14.5 kW'] },
       { el: document.getElementById('hero-live-soc'), values: ['96% SOC', '97% SOC', '96% SOC', '95% SOC'] },
-      { el: document.getElementById('hero-live-mw'), values: ['2.84 MW', '2.87 MW', '2.85 MW', '2.89 MW', '2.86 MW'] }
+      { el: document.getElementById('hero-live-mw'), values: ['2.84 MW', '2.87 MW', '2.85 MW', '2.89 MW', '2.86 MW'] },
+      { el: document.getElementById('home2-live-mw'), values: ['4.28 MW', '4.32 MW', '4.29 MW', '4.35 MW', '4.31 MW'] }
     ].filter((c) => Boolean(c.el));
 
     if (!channels.length) return;
