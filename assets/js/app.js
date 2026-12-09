@@ -568,14 +568,152 @@
     });
   }
 
+  function initHeroSlider() {
+    const slider = document.querySelector('[data-hero-slider]');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('[data-hero-slide]');
+    const bgs = slider.querySelectorAll('[data-hero-bg]');
+    const dots = slider.querySelectorAll('[data-hero-dot]');
+    const prevBtn = slider.querySelector('[data-hero-prev]');
+    const nextBtn = slider.querySelector('[data-hero-next]');
+    const counterEl = slider.querySelector('[data-hero-current]');
+    if (slides.length < 2) return;
+
+    const DURATION = 6500;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIdx = 0;
+    let remaining = DURATION;
+    let startTime = Date.now();
+    let timer = null;
+    let isPaused = false;
+
+    function restartProgress(dot) {
+      const bar = dot && dot.querySelector('.hero-indicator__progress');
+      if (!bar) return;
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    }
+
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (reducedMotion || isPaused) return;
+      startTime = Date.now();
+      timer = setTimeout(() => goTo(activeIdx + 1), remaining);
+    }
+
+    function pause() {
+      if (isPaused) return;
+      isPaused = true;
+      clearTimeout(timer);
+      remaining = Math.max(250, remaining - (Date.now() - startTime));
+      slider.classList.add('is-paused');
+    }
+
+    function resume() {
+      if (!isPaused) return;
+      isPaused = false;
+      slider.classList.remove('is-paused');
+      scheduleNext();
+    }
+
+    function goTo(targetIdx) {
+      activeIdx = (targetIdx + slides.length) % slides.length;
+      remaining = DURATION;
+
+      slides.forEach((slide, i) => {
+        const active = i === activeIdx;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+
+      bgs.forEach((bg, i) => {
+        bg.classList.toggle('is-active', i === activeIdx);
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === activeIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) restartProgress(dot);
+      });
+
+      if (counterEl) {
+        counterEl.textContent = String(activeIdx + 1).padStart(2, '0');
+      }
+
+      scheduleNext();
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => goTo(i));
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+
+    slider.addEventListener('keydown', (e) => {
+      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(isRtl ? activeIdx - 1 : activeIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(isRtl ? activeIdx + 1 : activeIdx - 1);
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    slider.addEventListener('touchstart', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+      if (dx < 0) {
+        goTo(isRtl ? activeIdx - 1 : activeIdx + 1);
+      } else {
+        goTo(isRtl ? activeIdx + 1 : activeIdx - 1);
+      }
+    }, { passive: true });
+
+    slider.addEventListener('mouseenter', pause);
+    slider.addEventListener('mouseleave', resume);
+    slider.addEventListener('focusin', pause);
+    slider.addEventListener('focusout', (e) => {
+      if (!slider.contains(e.relatedTarget)) resume();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pause();
+      else resume();
+    });
+
+    scheduleNext();
+  }
+
   function initHeroLiveTelemetry() {
-    const kwEl = document.getElementById('hero-live-kw');
-    if (!kwEl) return;
-    const samples = ['14.2 kW', '14.4 kW', '14.3 kW', '14.6 kW', '14.5 kW'];
+    const channels = [
+      { el: document.getElementById('hero-live-kw'), values: ['14.2 kW', '14.4 kW', '14.3 kW', '14.6 kW', '14.5 kW'] },
+      { el: document.getElementById('hero-live-soc'), values: ['96% SOC', '97% SOC', '96% SOC', '95% SOC'] },
+      { el: document.getElementById('hero-live-mw'), values: ['2.84 MW', '2.87 MW', '2.85 MW', '2.89 MW', '2.86 MW'] }
+    ].filter((c) => Boolean(c.el));
+
+    if (!channels.length) return;
     let idx = 0;
     setInterval(() => {
-      idx = (idx + 1) % samples.length;
-      kwEl.textContent = samples[idx];
+      idx += 1;
+      channels.forEach((ch) => {
+        ch.el.textContent = ch.values[idx % ch.values.length];
+      });
     }, 2400);
   }
 
@@ -587,6 +725,7 @@
     initSolarCanvas();
     initCardTilt();
     initMagneticButtons();
+    initHeroSlider();
     initHeroLiveTelemetry();
     initEnergyFlowStage();
     initScrollReveal();
